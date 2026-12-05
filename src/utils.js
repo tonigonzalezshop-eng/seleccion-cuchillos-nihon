@@ -1,4 +1,4 @@
-import { knives, store, scoring } from './data/knivesCatalog.js';
+import { knives, accessories, store, scoring } from './data/knivesCatalog.js';
 
 export const formatPrice = (value) =>
   new Intl.NumberFormat(store.locale, {
@@ -32,3 +32,18 @@ export function recommend(answers) {
   const alt = ranked.find((k) => k.id !== best.id && k.type !== best.type) || ranked[1];
   return { best, alt };
 }
+
+/* ----------------------------------------------------- Sets y packs -- */
+const byId = Object.fromEntries([...knives, ...accessories].map((p) => [p.id, p]));
+
+/** Devuelve el producto (cuchillo o complemento) con ese id, o undefined. */
+export const findProduct = (id) => byId[id];
+
+/** Productos disponibles de una lista de ids (ignora ids inexistentes y provisionales). */
+export const availableProducts = (ids = []) =>
+  ids.map(findProduct).filter((p) => p && !p.placeholder);
+
+export const isKnife = (p) => knives.includes(p);
+
+export const sumPrices = (products) =>
+  Math.round(products.reduce((t, p) => t + (p.price || 0), 0) * 100) / 100;

@@ -6,6 +6,7 @@ import { recommend, formatPrice, productLink } from '../utils.js';
 import Icon from './Icons.jsx';
 import Blade from './Blade.jsx';
 import SectionTitle from './SectionTitle.jsx';
+import { Name } from './SetArt.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 const slide = {
@@ -41,7 +42,7 @@ export default function Quiz() {
                 className="block h-[3px] rounded-full"
                 animate={{
                   width: i === step ? 48 : 22,
-                  backgroundColor: i < step || done ? '#C5A059' : i === step ? '#F5F5F0' : '#2E2E35',
+                  backgroundColor: i < step || done ? '#C5A059' : i === step ? '#F5F4F0' : '#2E2E35',
                 }}
                 transition={{ duration: 0.4, ease }}
               />
@@ -152,9 +153,7 @@ function Result({ answers, onRestart }) {
           <div>
             <p className="text-xs uppercase tracking-luxe text-gold">{copy.resultEyebrow}</p>
             <h3 className="mt-3 font-serif text-4xl text-ivory sm:text-5xl">
-              {best.name.split(' ').map((w, i) => (
-                <span key={i} className="whitespace-nowrap">{i > 0 && ' '}{w}</span>
-              ))}
+              <Name>{best.name}</Name>
             </h3>
             <p className="mt-2 font-serif text-lg italic text-ivory-muted">{best.tagline}</p>
 

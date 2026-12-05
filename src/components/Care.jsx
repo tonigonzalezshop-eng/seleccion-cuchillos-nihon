@@ -4,6 +4,10 @@ import { careGuide, copy, accessories, store } from '../data/knivesCatalog.js';
 import { formatPrice, productLink } from '../utils.js';
 import Icon from './Icons.jsx';
 import SectionTitle from './SectionTitle.jsx';
+import Packs from './Packs.jsx';
+
+// Los complementos provisionales (placeholder: true) no se muestran en la rejilla.
+const shopAccessories = accessories.filter((a) => !a.placeholder);
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -21,7 +25,8 @@ export default function Care() {
               onToggle={() => setOpen((o) => (o === c.id ? null : c.id))} />
           ))}
         </div>
-        {accessories.length > 0 && <Accessories />}
+        {shopAccessories.length > 0 && <Accessories />}
+        <Packs />
       </div>
     </section>
   );
@@ -142,7 +147,7 @@ function Accessories() {
         <span className="h-px flex-1 bg-white/10" />
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {accessories.map((a, i) => {
+        {shopAccessories.map((a, i) => {
           const g = titleOf(a.care);
           return (
             <motion.a

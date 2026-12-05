@@ -24,6 +24,12 @@ const paths = {
   hammer: <><path d="M4 9l5-5 4 4-5 5z" /><path d="M11 10l9 9" /></>,
   grip: <><rect x="8" y="3" width="8" height="18" rx="2" /><path d="M8 8h8M8 16h8" /></>,
   check: <><path d="M5 12l5 5 9-10" /></>,
+  gift: <><rect x="3" y="9" width="18" height="12" rx="1" /><path d="M3 13h18M12 9v12" /><path d="M12 9C10 5 6 5 7 8c.4 1 3 1 5 1zM12 9c2-4 6-4 5-1-.4 1-3 1-5 1z" /></>,
+  user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4 4-6 8-6s7 2 8 6" /></>,
+  copy: <><rect x="8" y="8" width="12" height="12" rx="1" /><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" /></>,
+  plus: <><path d="M12 5v14M5 12h14" /></>,
+  edit: <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></>,
+  bag: <><path d="M5 8h14l-1 13H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>,
 };
 
 export default function Icon({ name, className = 'w-5 h-5', ...rest }) {

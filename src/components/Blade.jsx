@@ -79,7 +79,7 @@ export default function Blade({ type = 'gyuto', animateKey, markers = false, cla
         key={`body-${animateKey ?? type}`}
         d={b.body}
         fill={`url(#${id}-steel)`}
-        stroke="#F5F5F0"
+        stroke="#F5F4F0"
         strokeOpacity=".55"
         strokeWidth="1"
         initial={{ pathLength: 0, fillOpacity: 0 }}

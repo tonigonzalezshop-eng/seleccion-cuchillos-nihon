@@ -1,10 +1,12 @@
 import { motion } from 'framer-motion';
 import { copy, quiz, anatomyOrder, careGuide } from '../data/knivesCatalog.js';
 import Icon from './Icons.jsx';
+import { useMode } from '../mode.js';
 
 const ease = [0.22, 1, 0.36, 1];
 
 export default function Hero() {
+  const { goTo, showSet } = useMode();
   return (
     <header className="relative flex min-h-[88vh] items-center justify-center overflow-hidden px-5 pt-20">
       <motion.span
@@ -34,10 +36,17 @@ export default function Hero() {
         </h1>
         <motion.div className="mt-12 flex flex-col items-center gap-6"
           initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1, duration: 0.8 }}>
-          <a href="#test" className="group inline-flex items-center gap-3 border border-gold px-8 py-4 text-xs uppercase tracking-luxe text-ivory transition hover:bg-gold hover:text-sumi">
+          <div className="flex flex-col items-center gap-4 sm:flex-row">
+          <a href="#test" onClick={(e) => { e.preventDefault(); goTo('#test'); }} className="group inline-flex items-center gap-3 border border-gold px-8 py-4 text-xs uppercase tracking-luxe text-ivory transition hover:bg-gold hover:text-sumi">
             {copy.heroCta}
             <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
+          <a href="#crea-tu-set"
+            onClick={(e) => { e.preventDefault(); showSet(); }}
+            className="group inline-flex items-center gap-3 px-6 py-4 text-xs uppercase tracking-luxe text-ivory-muted transition hover:text-gold">
+            <Icon name="gift" className="h-4 w-4 text-gold" /> {copy.nav.set}
+          </a>
+          </div>
           <div className="flex items-center gap-4 text-[10px] uppercase tracking-luxe text-ivory-dim">
             <span>{quiz.length} pasos</span><span className="h-1 w-1 rounded-full bg-gold" />
             <span>{anatomyOrder.length} hojas</span><span className="h-1 w-1 rounded-full bg-gold" />

@@ -305,10 +305,14 @@ export const careGuide = [
  *        o '' si no pertenece a ninguna (entonces usa kanji + category propios)
  *  note: (opcional) frase corta destacada bajo el nombre
  *  specs: 2–4 datos cortos que se muestran como etiquetas
+ *  line: explicación de 1 línea (se usa en «Crea tu set»)
+ *  placeholder: true → producto aún no disponible: se muestra como «Próximamente»
+ *               en el configurador y NO aparece en la rejilla de complementos ni suma al total.
  * -------------------------------------------------------------------------*/
 export const accessories = [
   {
     id: 'tabla-acacia-35x25',
+    line: 'Madera que respeta el filo · la ranura recoge los jugos',
     care: 'board',
     category: 'Tabla de corte',
     name: 'Tabla de acacia 35 × 25 cm',
@@ -319,6 +323,7 @@ export const accessories = [
   },
   {
     id: 'tabla-acacia-mango-41x22',
+    line: 'Ligera y con asa · para cortar y servir en la mesa',
     care: 'board',
     category: 'Tabla de corte',
     name: 'Tabla de acacia con mango 41 × 22 cm',
@@ -329,6 +334,7 @@ export const accessories = [
   },
   {
     id: 'piedra-xinzuo-1000-5000',
+    line: 'Doble cara: recupera el filo (#1000) y lo afina (#5000)',
     care: 'stone',
     category: 'Piedra de afilar',
     name: 'Piedra XINZUO grano 1000 / 5000',
@@ -339,6 +345,7 @@ export const accessories = [
   },
   {
     id: 'piedra-hezhen-3000-10000',
+    line: 'Para el acabado: filo fino y pulido espejo',
     care: 'stone',
     category: 'Piedra de afilar',
     name: 'Piedras HEZHEN grano 3000 / 10000',
@@ -349,6 +356,7 @@ export const accessories = [
   },
   {
     id: 'delantal-heritage',
+    line: 'Lona y cuero para el ritual en la cocina',
     care: '', // no pertenece a un gesto de cuidado
     kanji: '前掛',
     category: 'Equipo de cocina',
@@ -360,6 +368,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-marfil-renacer',
+    line: 'Furoshiki marfil para envolver el regalo',
     care: '',
     kanji: '風呂敷',
     category: 'Envolver y regalar',
@@ -372,6 +381,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-negro-circulo',
+    line: 'Furoshiki negro con ensō dorado',
     care: '',
     kanji: '風呂敷',
     category: 'Envolver y regalar',
@@ -384,6 +394,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-azul-calma',
+    line: 'Furoshiki azul marino con olas doradas',
     care: '',
     kanji: '風呂敷',
     category: 'Envolver y regalar',
@@ -394,9 +405,23 @@ export const accessories = [
     image: './images/panuelo-azul-calma.webp',
     specs: ['70 × 70 cm', 'Olas seigaiha doradas', 'Furoshiki reutilizable'],
   },
+  {
+    // ⚠️ PROVISIONAL: pásame precio, enlace y foto y cambia placeholder a false
+    id: 'aceite-camelia',
+    line: 'Una gota tras secar: protege el acero del óxido',
+    placeholder: true,
+    care: 'dry',
+    kanji: '椿油',
+    category: 'Aceite de cuidado',
+    name: 'Aceite de camelia (tsubaki)',
+    price: 0,
+    url: '',
+    image: '',
+    specs: ['Aceite puro de camelia', 'Para acero al carbono'],
+  },
 ];
 
-/* ------------------------------------------------- Packaging y regalo --
+/* ---------------------------------------------- Packaging y regalo --
  *  gift.enabled: pon false para ocultar el aviso de regalo en toda la web.
  * -------------------------------------------------------------------------*/
 export const gift = {
@@ -414,6 +439,135 @@ export const packaging = [
   { image: './images/packaging-furoshiki-regalo.webp', title: 'Pañuelo de regalo', caption: 'Para usar una y otra vez' },
 ];
 
+/* =========================================================================
+ *  CREA TU SET / REGALO
+ * =========================================================================*/
+
+/* Paso 1 · Motivo. gift: true muestra la dedicatoria con la tarjeta japonesa.
+ *  seal: kanji del sello rojo de la tarjeta · sample: texto de ejemplo. */
+export const occasions = [
+  { id: 'personal', kanji: '己', label: 'Para mí', hint: 'Uso personal', icon: 'grip', gift: false },
+  {
+    id: 'celebracion', kanji: '寿', label: 'Regalo especial', hint: 'Boda, aniversario…', icon: 'gift', gift: true,
+    seal: '寿', sample: 'Para que cada comida juntos sea una celebración.',
+  },
+  {
+    id: 'chef', kanji: '匠', label: 'Regalo para chef', hint: 'Profesional o apasionado', icon: 'flame', gift: true,
+    seal: '匠', sample: 'Para unas manos que cocinan con alma.',
+  },
+];
+
+/* Paso 3 · Ritual de cuidado: ids de «accessories» que se ofrecen (en este orden).
+ *  Los que tengan placeholder: true salen como «Próximamente». */
+export const ritualItems = [
+  'piedra-xinzuo-1000-5000',
+  'piedra-hezhen-3000-10000',
+  'aceite-camelia',
+  'tabla-acacia-35x25',
+  'tabla-acacia-mango-41x22',
+  'delantal-heritage',
+];
+
+/* Paso 4 · Presentación.
+ *  price: suplemento (0 = incluido) · available: false → «Próximamente», no se puede elegir.
+ *  image: foto opcional (si no hay, se dibuja una ilustración). */
+export const presentations = [
+  {
+    id: 'estandar',
+    kanji: '箱',
+    name: 'Caja NIHON',
+    line: 'Negro mate con relieve, interior en satén',
+    price: 0,
+    available: true,
+    url: '',
+    image: './images/packaging-caja-cerrada.webp',
+  },
+  {
+    // ⚠️ PROVISIONAL: pásame precio, enlace y foto y cambia available a true
+    id: 'kiribako',
+    kanji: '桐箱',
+    name: 'Caja de paulownia · kiribako',
+    line: 'Madera de paulownia con lazo mizuhiki anudado a mano',
+    price: 0,
+    available: false,
+    url: '',
+    image: '',
+  },
+];
+
+/* Paso 4 (opcional) · Furoshiki a elegir: ids de «accessories». */
+export const wrapItems = ['panuelo-marfil-renacer', 'panuelo-negro-circulo', 'panuelo-azul-calma'];
+
+export const configurator = {
+  storageKey: 'nihon-set-v1', // recuerda el set del cliente si vuelve a la página
+  // Los botones de compra del resumen abren cada producto en pestaña nueva
+  // para no perder el set mientras se añade todo al carrito.
+  linkTarget: '_blank',
+  maxMessage: 160, // caracteres máximos de la dedicatoria
+  steps: [
+    { id: 'motivo', kanji: '由', label: 'Motivo', question: '¿Para quién es?' },
+    { id: 'hoja', kanji: '刃', label: 'Hoja', question: 'Elige la hoja principal', hint: 'Puedes elegir más de una' },
+    { id: 'ritual', kanji: '研', label: 'Ritual', question: 'Completa el ritual de cuidado', hint: 'Opcional' },
+    { id: 'presentacion', kanji: '包', label: 'Presentación', question: '¿Cómo lo presentamos?' },
+  ],
+};
+
+/* =========================================================================
+ *  PACKS (sección bajo «Complementos»)
+ *  items: ids de cuchillos o complementos (los provisionales se ignoran solos)
+ *  price: null → se muestra la suma de los productos.
+ *         Si pones un número menor, se muestra tachado el precio por separado.
+ *  url:   '' → «Comprar pack» abre el resumen del set con estos productos.
+ *         Si creas el pack como producto en la tienda, pega aquí su enlace.
+ *  occasion / presentation: se preseleccionan al pulsar «Personalizar este pack».
+ * =========================================================================*/
+export const packs = [
+  {
+    id: 'iniciacion',
+    kanji: '初',
+    name: 'Pack Iniciación Nihon',
+    tagline: 'Tu primer cuchillo japonés, listo para durar',
+    items: ['santoku-tsuchime-170', 'tabla-acacia-35x25', 'piedra-xinzuo-1000-5000'],
+    occasion: 'personal',
+    presentation: 'estandar',
+    price: null,
+    url: '',
+  },
+  {
+    id: 'ritual',
+    kanji: '研',
+    name: 'Pack Ritual de Mantenimiento',
+    tagline: 'Del filo perdido al pulido espejo',
+    items: ['piedra-xinzuo-1000-5000', 'piedra-hezhen-3000-10000', 'aceite-camelia'],
+    occasion: 'personal',
+    presentation: 'estandar',
+    price: null,
+    url: '',
+  },
+  {
+    id: 'maestro',
+    kanji: '匠',
+    name: 'Pack Regalo Maestro',
+    tagline: 'El set completo para quien vive la cocina',
+    items: ['gyuto-jp-155', 'piedra-hezhen-3000-10000', 'tabla-acacia-mango-41x22', 'delantal-heritage'],
+    occasion: 'chef',
+    presentation: 'kiribako',
+    price: null,
+    url: '',
+  },
+  {
+    id: 'pescado',
+    kanji: '刺',
+    name: 'Pack Maestro del Pescado',
+    tagline: 'Desespinar, filetear y cortar sashimi',
+    items: ['small-deba-tsuchime-120', 'yanagiba-jp-126', 'tabla-acacia-35x25'],
+    occasion: 'personal',
+    presentation: 'estandar',
+    price: null,
+    url: '',
+  },
+];
+
 /* ------------------------------------------------------- Textos de la UI -- */
 export const copy = {
   brand: 'NihonyaStore',
@@ -421,7 +575,12 @@ export const copy = {
   heroTitle: 'Encuentra la hoja\nque corta como tú',
   heroKanji: '包丁',
   heroCta: 'Empezar el test',
-  nav: { quiz: 'Test', anatomy: 'Anatomía', care: 'Cuidado' },
+  nav: { quiz: 'Test', anatomy: 'Anatomía', care: 'Cuidado', set: 'Crea tu set' },
+  tabs: { advisor: 'Asesor de cuchillos', set: 'Crea tu set · Regalo' },
+  setTitle: 'Crea tu set o regalo perfecto',
+  setSummaryTitle: 'Tu set',
+  packsTitle: 'Packs y regalos',
+  packsHint: 'Conjuntos pensados para empezar, cuidar o regalar',
   packagingTitle: 'Así llega tu pedido',
   quizTitle: 'Encuentra tu hoja ideal',
   anatomyTitle: 'Anatomía de la hoja',

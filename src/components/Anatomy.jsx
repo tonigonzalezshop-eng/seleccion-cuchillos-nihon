@@ -69,7 +69,7 @@ function Grid() {
     <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden="true">
       <defs>
         <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M24 0H0V24" fill="none" stroke="#F5F5F0" strokeWidth=".5" />
+          <path d="M24 0H0V24" fill="none" stroke="#F5F4F0" strokeWidth=".5" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#grid)" />
@@ -97,7 +97,7 @@ function TipMini({ type }) {
   const [tx, ty] = b.tip;
   return (
     <svg viewBox={`${tx - 70} ${ty - 50} 90 60`} className="h-full">
-      <motion.path d={b.body} fill="#24242A" stroke="#F5F5F0" strokeOpacity=".5" strokeWidth=".8"
+      <motion.path d={b.body} fill="#24242A" stroke="#F5F4F0" strokeOpacity=".5" strokeWidth=".8"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1 }} />
       <motion.path d={b.edge} fill="none" stroke="#C5A059" strokeWidth="1.6"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.4, duration: 0.8 }} />
@@ -111,7 +111,7 @@ function EdgeMini({ type }) {
   const b = BLADES[type];
   return (
     <svg viewBox="120 60 280 50" className="w-full">
-      <line x1="120" y1="98" x2="400" y2="98" stroke="#F5F5F0" strokeOpacity=".15" strokeDasharray="3 4" />
+      <line x1="120" y1="98" x2="400" y2="98" stroke="#F5F4F0" strokeOpacity=".15" strokeDasharray="3 4" />
       <motion.path d={b.edge} fill="none" stroke="#C5A059" strokeWidth="2.5" strokeLinecap="round"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease }} />
     </svg>
@@ -126,8 +126,8 @@ function AngleMini({ angle }) {
   const ax = Math.tan((angle * Math.PI) / 180) * r;
   return (
     <svg viewBox="0 0 120 80" className="h-full">
-      <line x1="60" y1="8" x2="60" y2="74" stroke="#F5F5F0" strokeOpacity=".2" strokeDasharray="2 3" />
-      <motion.path d={`M${60 - dx},${74 - h} L60,74 L${60 + dx},${74 - h}`} fill="rgba(197,160,89,0.08)" stroke="#F5F5F0" strokeOpacity=".7" strokeWidth="1.2"
+      <line x1="60" y1="8" x2="60" y2="74" stroke="#F5F4F0" strokeOpacity=".2" strokeDasharray="2 3" />
+      <motion.path d={`M${60 - dx},${74 - h} L60,74 L${60 + dx},${74 - h}`} fill="rgba(197,160,89,0.08)" stroke="#F5F4F0" strokeOpacity=".7" strokeWidth="1.2"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.9 }} />
       <motion.path d={`M60,${74 - r} A${r},${r} 0 0 1 ${60 + ax},${74 - Math.sqrt(r * r - ax * ax)}`} fill="none" stroke="#C5A059" strokeWidth="1.6"
         initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5 }} />
