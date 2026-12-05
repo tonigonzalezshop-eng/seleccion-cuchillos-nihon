@@ -358,6 +358,18 @@ export const accessories = [
     image: './images/delantal-heritage.webp',
     specs: ['Lona y cuero de plena flor', '3 bolsillos', 'Tirantes cruzados'],
   },
+  {
+    id: 'panuelo-marfil-renacer',
+    care: '',
+    kanji: '風呂敷',
+    category: 'Envolver y regalar',
+    name: 'Pañuelo NIHON Marfil · Renacer y Gratitud',
+    note: 'Envuelve tu cuchillo para regalarlo',
+    price: 24.99,
+    url: 'https://nihonyastore.com/panuelo-nihon-marfil-renacer-y-gratitud',
+    image: './images/panuelo-marfil-renacer.webp',
+    specs: ['70 × 70 cm', 'Satinado efecto seda', 'Furoshiki reutilizable'],
+  },
 ];
 
 /* ------------------------------------------------------- Textos de la UI -- */
