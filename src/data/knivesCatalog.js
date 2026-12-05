@@ -24,7 +24,7 @@ export const store = {
 };
 
 /* -------------------------------------------------------------- Cuchillos --
- *  type:       gyuto | santoku | nakiri | bunka | deba | petty | pan
+ *  type:       gyuto | santoku | nakiri | bunka | deba | yanagiba | petty | pan
  *              (define la silueta SVG que se dibuja)
  *  steelType:  'inox'    → acero inoxidable, fácil cuidado
  *              'carbon'  → acero de alto carbono, para entusiastas
@@ -153,6 +153,27 @@ export const knives = [
     careNote: 'Lavado a mano y secado inmediato',
     highlights: ['Picado vertical', 'Cortes uniformes', 'Fácil cuidado'],
     match: { use: ['verduras'], feel: ['equilibrio', 'contundencia'] },
+  },
+  {
+    id: 'yanagiba-jp-126',
+    name: 'Yanagiba NIHON JP-126',
+    kanji: '柳刃',
+    type: 'yanagiba',
+    placeholder: false, // ✔ datos reales
+    price: 195,
+    url: 'https://nihonyastore.com/yanagiba-nihon-jp-126-acero-aogami-2-27-cm',
+    image: './images/yanagiba-jp-126.webp',
+    tagline: 'El cuchillo del sashimi',
+    lengthMm: 270,
+    steel: 'Aogami #2',
+    hrc: '62±2',
+    thicknessMm: 4.2,
+    finish: 'Alto pulido',
+    handle: 'Almez y cuerno de búfalo',
+    steelType: 'carbon',
+    careNote: 'Acero al carbono · secar al momento y aceitar si no se usa',
+    highlights: ['Sashimi y sushi', 'Cortes largos de un trazo', 'Desarrolla pátina'],
+    match: { use: ['proteinas'], feel: ['precision'] },
   },
   {
     id: 'small-deba-tsuchime-120',
