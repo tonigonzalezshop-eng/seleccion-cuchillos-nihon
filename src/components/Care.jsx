@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { careGuide, copy } from '../data/knivesCatalog.js';
+import { careGuide, copy, accessories, store } from '../data/knivesCatalog.js';
+import { formatPrice, productLink } from '../utils.js';
+import Icon from './Icons.jsx';
 import SectionTitle from './SectionTitle.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -19,6 +21,7 @@ export default function Care() {
               onToggle={() => setOpen((o) => (o === c.id ? null : c.id))} />
           ))}
         </div>
+        {accessories.length > 0 && <Accessories />}
       </div>
     </section>
   );
@@ -126,5 +129,62 @@ function CareIcon({ type, active }) {
         </g>
       )}
     </svg>
+  );
+}
+
+function Accessories() {
+  const titleOf = (careId) => careGuide.find((c) => c.id === careId);
+  return (
+    <div id="complementos" className="mt-20">
+      <div className="mb-8 flex items-center gap-4">
+        <span className="h-px flex-1 bg-white/10" />
+        <h3 className="font-serif text-2xl text-ivory sm:text-3xl">{copy.accessoriesTitle}</h3>
+        <span className="h-px flex-1 bg-white/10" />
+      </div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {accessories.map((a, i) => {
+          const g = titleOf(a.care);
+          return (
+            <motion.a
+              key={a.id}
+              href={productLink(a.url)}
+              target={store.linkTarget}
+              rel="noopener"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.08, duration: 0.6, ease }}
+              className="group flex flex-col overflow-hidden rounded-sm border border-white/10 bg-sumi-800 transition-colors hover:border-gold/50"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden">
+                {a.image && (
+                  <img src={a.image} alt={a.name} loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                )}
+                {g && (
+                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-sumi/80 px-2.5 py-1 text-[10px] uppercase tracking-widest text-gold backdrop-blur">
+                    <span className="font-jp">{g.kanji}</span> {a.category}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-1 flex-col p-4">
+                <p className="font-serif text-xl leading-tight text-ivory">{a.name}</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {a.specs.map((sp) => (
+                    <span key={sp} className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-ivory-muted">{sp}</span>
+                  ))}
+                </div>
+                <div className="mt-auto flex items-center justify-between pt-4">
+                  <span className="font-serif text-2xl text-ivory">{formatPrice(a.price)}</span>
+                  <span className="flex items-center gap-2 text-[10px] uppercase tracking-luxe text-gold">
+                    Ver <Icon name="arrow" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </div>
+            </motion.a>
+          );
+        })}
+      </div>
+    </div>
   );
 }

@@ -299,6 +299,24 @@ export const careGuide = [
   },
 ];
 
+/* ---------------------------------------------------------- Complementos --
+ *  Productos que aparecen bajo la «Guía de cuidado».
+ *  care: id de la tarjeta de cuidado con la que se relacionan ('board' | 'stone' | 'wash' | 'dry')
+ *  specs: 2–4 datos cortos que se muestran como etiquetas
+ * -------------------------------------------------------------------------*/
+export const accessories = [
+  {
+    id: 'tabla-acacia-35x25',
+    care: 'board',
+    category: 'Tabla de corte',
+    name: 'Tabla de acacia 35 × 25 cm',
+    price: 39.99,
+    url: 'https://nihonyastore.com/tabla-de-cortar-de-madera-maciza-con-ranura',
+    image: './images/tabla-acacia-35x25.webp',
+    specs: ['Acacia natural', '35 × 25 cm', 'Grosor 2,6 cm', 'Ranura para líquidos'],
+  },
+];
+
 /* ------------------------------------------------------- Textos de la UI -- */
 export const copy = {
   brand: 'NihonyaStore',
@@ -311,6 +329,7 @@ export const copy = {
   anatomyTitle: 'Anatomía de la hoja',
   careTitle: 'Cuidado en 4 gestos',
   careHint: 'Pasa el ratón o toca cada tarjeta',
+  accessoriesTitle: 'Complementos para tu cuchillo',
   resultEyebrow: 'Tu hoja ideal',
   resultCta: 'Ver en la tienda',
   resultRestart: 'Repetir test',
