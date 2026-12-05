@@ -1,4 +1,4 @@
-import { knives, accessories, store, scoring } from './data/knivesCatalog.js';
+import { knives, accessories, store, scoring, packDiscount } from './data/knivesCatalog.js';
 
 export const formatPrice = (value) =>
   new Intl.NumberFormat(store.locale, {
@@ -47,3 +47,7 @@ export const isKnife = (p) => knives.includes(p);
 
 export const sumPrices = (products) =>
   Math.round(products.reduce((t, p) => t + (p.price || 0), 0) * 100) / 100;
+
+/* Descuento de pack: se aplica cuando el set tiene minItems piezas o más. */
+export const isPack = (products) => packDiscount.enabled && products.length >= packDiscount.minItems;
+export const packPrice = (total) => Math.round(total * (100 - packDiscount.percent)) / 100;

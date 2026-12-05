@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { copy, gift, packBonus, packs, store } from '../data/knivesCatalog.js';
-import { availableProducts, formatPrice, isKnife, productLink, sumPrices } from '../utils.js';
+import { copy, gift, packBonus, packDiscount, packs } from '../data/knivesCatalog.js';
+import { availableProducts, formatPrice, isKnife, isPack, packPrice, sumPrices } from '../utils.js';
 import { useMode } from '../mode.js';
 import Icon from './Icons.jsx';
 import { GiftIcon } from './Packaging.jsx';
@@ -35,7 +35,8 @@ export default function Packs() {
 function PackCard({ pack, i }) {
   const { openSet } = useMode();
   const sum = sumPrices(pack.products);
-  const price = pack.price ?? sum;
+  const discounted = isPack(pack.products);
+  const price = discounted ? packPrice(sum) : sum;
   const hasKnife = pack.products.some(isKnife);
   const buy = () => openSet({ ...pack, step: 4 });
   const customise = () => openSet({ ...pack, step: 0 });
@@ -69,36 +70,32 @@ function PackCard({ pack, i }) {
             </li>
           ))}
         </ul>
-        {packBonus.enabled && (
+        {packBonus.enabled && discounted && (
           <p className="mt-4 flex items-center gap-2 text-xs text-gold-light">
             <Icon name="coin" className="h-4 w-4 shrink-0" />
-            <span>{packBonus.text}</span>
+            <span>{packBonus.text} de regalo</span>
             <span className="font-jp text-gold/60">{packBonus.kanji}</span>
           </p>
         )}
-        <p className={`${packBonus.enabled ? 'mt-2' : 'mt-4'} flex items-start gap-2 text-xs text-gold-light`}>
+        <p className={`${packBonus.enabled && discounted ? 'mt-2' : 'mt-4'} flex items-start gap-2 text-xs text-gold-light`}>
           <GiftIcon className="h-4 w-4 shrink-0" />
           <span>{hasKnife ? 'Cuchillo en Caja NIHON con furoshiki' : 'Cada pieza en su caja original'}{gift.enabled ? ` · ${lcFirst(gift.short)} incluido` : ''}</span>
         </p>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-5 pt-7">
           <div>
-            <p className="text-[10px] uppercase tracking-luxe text-ivory-dim">Precio conjunto</p>
-            {price < sum && <p className="text-sm text-ivory-dim line-through">{formatPrice(sum)}</p>}
+            <p className="text-[10px] uppercase tracking-luxe text-ivory-dim">Precio del pack</p>
+            {discounted && <p className="text-sm text-ivory-dim line-through">{formatPrice(sum)}</p>}
             <p className="font-serif text-4xl text-ivory">{formatPrice(price)}</p>
+            {discounted && (
+              <p className="mt-1 text-[11px] text-gold-light">−{packDiscount.percent} % con el código <span className="font-medium tracking-wider text-gold">{packDiscount.code}</span></p>
+            )}
           </div>
           <div className="flex flex-wrap gap-2">
-            {pack.url ? (
-              <a href={productLink(pack.url)} target={store.linkTarget} rel="noopener"
-                className="inline-flex items-center gap-2 bg-gold px-4 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-sumi transition hover:bg-gold-light">
-                <Icon name="bag" className="h-4 w-4" /> Comprar pack
-              </a>
-            ) : (
-              <button onClick={buy}
-                className="inline-flex items-center gap-2 bg-gold px-4 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-sumi transition hover:bg-gold-light">
-                <Icon name="bag" className="h-4 w-4" /> Comprar pack
-              </button>
-            )}
+            <button onClick={buy}
+              className="inline-flex items-center gap-2 bg-gold px-4 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-sumi transition hover:bg-gold-light">
+              <Icon name="bag" className="h-4 w-4" /> Comprar pack
+            </button>
             <button onClick={customise}
               className="inline-flex items-center gap-2 border border-gold/50 px-4 py-3 text-[11px] uppercase tracking-[0.2em] text-gold transition hover:border-gold hover:bg-gold/10">
               <Icon name="edit" className="h-4 w-4" /> Personalizar

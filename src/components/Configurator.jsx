@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  knives, occasions, ritualItems, delivery, wrapItems, configurator as cfg, copy, gift, store,
+  knives, occasions, ritualItems, delivery, wrapItems, configurator as cfg, copy, gift, store, packDiscount, packBonus,
 } from '../data/knivesCatalog.js';
-import { findProduct, availableProducts, isKnife, sumPrices, formatPrice, productLink } from '../utils.js';
+import { findProduct, availableProducts, isKnife, sumPrices, formatPrice, productLink, isPack, packPrice } from '../utils.js';
 import { useMode } from '../mode.js';
 import Icon from './Icons.jsx';
 import SectionTitle from './SectionTitle.jsx';
@@ -72,8 +72,10 @@ export default function Configurator({ prefill }) {
   // Derivados
   const occ = occasions.find((o) => o.id === s.occasion);
   const products = availableProducts([...s.knives, ...s.ritual, s.wrap].filter(Boolean));
-  const total = sumPrices(products);
-  const set = { s, occ, products, total };
+  const subtotal = sumPrices(products);
+  const pack = isPack(products);
+  const total = pack ? packPrice(subtotal) : subtotal;
+  const set = { s, occ, products, subtotal, pack, total };
 
   const toggle = (key, id) =>
     update({ [key]: s[key].includes(id) ? s[key].filter((x) => x !== id) : [...s[key], id] });
@@ -82,6 +84,13 @@ export default function Configurator({ prefill }) {
     <section id="crea-tu-set" ref={top} className="relative scroll-mt-16 py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5">
         <SectionTitle index="贈" title={copy.setTitle} />
+        {packDiscount.enabled && (
+          <p className="-mt-6 mb-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs text-gold-light">
+            <Icon name="coin" className="h-4 w-4" />
+            Desde {packDiscount.minItems} piezas tu set es un pack: −{packDiscount.percent} %
+            {packBonus.enabled && <span>+ {packBonus.text.toLowerCase()} de regalo</span>}
+          </p>
+        )}
         <Stepper step={s.step} canJump={!!occ} onGo={go} />
 
         <div className="relative min-h-[420px]">
@@ -105,7 +114,9 @@ export default function Configurator({ prefill }) {
             <div className="text-center">
               <p className="text-[10px] uppercase tracking-luxe text-ivory-dim">
                 {products.length} {products.length === 1 ? 'pieza' : 'piezas'}
+                {pack && <span className="text-gold"> · pack −{packDiscount.percent} %</span>}
               </p>
+              {pack && <p className="text-xs text-ivory-dim line-through">{formatPrice(subtotal)}</p>}
               <motion.p key={total} initial={{ opacity: 0.4, y: 4 }} animate={{ opacity: 1, y: 0 }}
                 className="font-serif text-2xl text-ivory sm:text-3xl">{formatPrice(total)}</motion.p>
             </div>
@@ -340,7 +351,8 @@ function RitualStep({ s, toggle }) {
 function PresentationStep({ s, occ, update }) {
   const wraps = availableProducts(wrapItems);
   const hasKnife = s.knives.length > 0;
-  const hasOthers = s.ritual.length > 0;
+  const others = availableProducts([...s.ritual, s.wrap].filter(Boolean));
+  const hasOthers = others.length > 0;
   return (
     <div>
       <StepHeader index={3} />
@@ -368,7 +380,7 @@ function PresentationStep({ s, occ, update }) {
             className="rounded-sm border border-white/10 bg-sumi-800 p-5">
             <p className="text-[10px] uppercase tracking-luxe text-gold">{delivery.othersTitle}</p>
             <ul className="mt-3 divide-y divide-white/5">
-              {availableProducts(s.ritual).map((a) => (
+              {others.map((a) => (
                 <li key={a.id} className="flex items-center gap-3 py-2.5">
                   <ProductThumb product={a} className="h-11 w-11 shrink-0 rounded-sm" />
                   <div className="min-w-0 flex-1">
@@ -428,7 +440,15 @@ function PresentationStep({ s, occ, update }) {
 /* ----------------------------------------------------------- Resumen -- */
 
 function Summary({ set, go, reset }) {
-  const { s, occ, products, total } = set;
+  const { s, occ, products, subtotal, pack, total } = set;
+  const [copied, setCopied] = useState(false);
+  const copyCode = async () => {
+    try { await navigator.clipboard.writeText(packDiscount.code); } catch {
+      const ta = Object.assign(document.createElement('textarea'), { value: packDiscount.code });
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    setCopied(true); setTimeout(() => setCopied(false), 2200);
+  };
   const [opened, setOpened] = useState([]);
   const next = products.find((p) => !opened.includes(p.id));
   const markOpened = (id) => setOpened((o) => (o.includes(id) ? o : [...o, id]));
@@ -517,6 +537,15 @@ function Summary({ set, go, reset }) {
               <span className="text-sm text-ivory-muted">Incluida</span>
             </li>
           )}
+          {pack && packBonus.enabled && (
+            <li className="flex items-center gap-3 py-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm border border-gold/30 text-gold">
+                <Icon name="coin" className="h-5 w-5" />
+              </span>
+              <p className="min-w-0 flex-1 font-serif text-base text-ivory sm:text-lg">{packBonus.text}</p>
+              <span className="text-sm text-gold">Regalo</span>
+            </li>
+          )}
           {gift.enabled && (
             <li className="flex items-center gap-3 py-3">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm border border-gold/30 text-gold">
@@ -531,10 +560,29 @@ function Summary({ set, go, reset }) {
           )}
         </ul>
 
-        <div className="relative mt-2 flex items-end justify-between border-t border-gold/30 pt-5">
+        {pack && (
+          <div className="relative mt-2 space-y-1 border-t border-white/10 pt-4 text-sm">
+            <p className="flex justify-between text-ivory-muted"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></p>
+            <p className="flex justify-between text-gold"><span>Descuento pack −{packDiscount.percent} %</span><span>−{formatPrice(Math.round((subtotal - total) * 100) / 100)}</span></p>
+          </div>
+        )}
+        <div className={`relative flex items-end justify-between border-t border-gold/30 pt-5 ${pack ? 'mt-4' : 'mt-2'}`}>
           <span className="text-xs uppercase tracking-luxe text-ivory-dim">Total</span>
           <span className="font-serif text-4xl text-ivory sm:text-5xl">{formatPrice(total)}</span>
         </div>
+
+        {pack && (
+          <div className="relative mt-5 flex items-center gap-3 border border-dashed border-gold/50 bg-gold/5 p-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] uppercase tracking-luxe text-ivory-dim">Introduce al pagar el código</p>
+              <p className="mt-0.5 font-serif text-2xl tracking-[0.12em] text-gold">{packDiscount.code}</p>
+            </div>
+            <button onClick={copyCode}
+              className="flex shrink-0 items-center gap-1.5 border border-gold/50 px-3 py-2 text-[10px] uppercase tracking-widest text-gold transition hover:bg-gold hover:text-sumi">
+              <Icon name={copied ? 'check' : 'copy'} className="h-3.5 w-3.5" /> {copied ? 'Copiado' : 'Copiar'}
+            </button>
+          </div>
+        )}
 
         <div className="relative mt-6 space-y-3">
           {next ? (

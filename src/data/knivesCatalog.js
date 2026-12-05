@@ -366,7 +366,7 @@ export const accessories = [
   },
   {
     id: 'delantal-heritage',
-    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
+    packaging: 'En su embalaje original',
     line: 'Lona y cuero para el ritual en la cocina',
     care: '', // no pertenece a un gesto de cuidado
     kanji: '前掛',
@@ -379,7 +379,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-marfil-renacer',
-    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
+    packaging: 'En su embalaje original',
     line: 'Furoshiki marfil para envolver el regalo',
     care: '',
     kanji: '風呂敷',
@@ -393,7 +393,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-negro-circulo',
-    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
+    packaging: 'En su embalaje original',
     line: 'Furoshiki negro con ensō dorado',
     care: '',
     kanji: '風呂敷',
@@ -407,7 +407,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-azul-calma',
-    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
+    packaging: 'En su embalaje original',
     line: 'Furoshiki azul marino con olas doradas',
     care: '',
     kanji: '風呂敷',
@@ -501,20 +501,29 @@ export const configurator = {
 };
 
 /* =========================================================================
- *  PACKS (sección bajo «Complementos»)
- *  items: ids de cuchillos o complementos (los provisionales se ignoran solos)
- *  price: null → se muestra la suma de los productos.
- *         Si pones un número menor, se muestra tachado el precio por separado.
- *  url:   '' → «Comprar pack» abre el resumen del set con estos productos.
- *         Si creas el pack como producto en la tienda, pega aquí su enlace.
- *  occasion: motivo que se preselecciona al pulsar «Personalizar».
+ *  PACKS
+ *  Cualquier set de «Crea tu set» con minItems piezas o más es un pack:
+ *  se muestra el descuento con su código y el regalo de monedas.
+ *  ⚠️ El código debe existir en la tienda (descuentos) con el mismo nombre
+ *     y porcentaje; si no, pon enabled: false.
  * =========================================================================*/
-// Detalle extra que llevan todos los packs (enabled: false para ocultarlo)
+export const packDiscount = {
+  enabled: true,
+  percent: 5,
+  code: 'PACKNIHON',
+  minItems: 2,
+};
+
+// Regalo extra que llevan todos los packs (enabled: false para ocultarlo)
 export const packBonus = {
   enabled: true,
   kanji: '銭',
-  text: 'Incluye monedas japonesas auténticas',
+  text: 'Monedas japonesas auténticas',
 };
+
+/* Ideas de packs (sección bajo «Complementos»). Son sugerencias: el cliente
+ *  las abre en «Crea tu set» y puede cambiarlas.
+ *  items: ids de cuchillos o complementos · occasion: motivo preseleccionado */
 
 export const packs = [
   {
@@ -524,8 +533,6 @@ export const packs = [
     tagline: 'Tu primer cuchillo japonés, listo para durar',
     items: ['santoku-tsuchime-170', 'tabla-acacia-35x25', 'piedra-xinzuo-1000-5000'],
     occasion: 'personal',
-    price: null,
-    url: '',
   },
   {
     id: 'ritual',
@@ -534,8 +541,6 @@ export const packs = [
     tagline: 'Del filo perdido al pulido espejo',
     items: ['piedra-xinzuo-1000-5000', 'piedra-hezhen-3000-10000'],
     occasion: 'personal',
-    price: null,
-    url: '',
   },
   {
     id: 'maestro',
@@ -544,8 +549,6 @@ export const packs = [
     tagline: 'El set completo para quien vive la cocina',
     items: ['gyuto-jp-155', 'piedra-hezhen-3000-10000', 'tabla-acacia-mango-41x22', 'delantal-heritage'],
     occasion: 'chef',
-    price: null,
-    url: '',
   },
   {
     id: 'pescado',
@@ -554,8 +557,6 @@ export const packs = [
     tagline: 'Desespinar, filetear y cortar sashimi',
     items: ['small-deba-tsuchime-120', 'yanagiba-jp-126', 'tabla-acacia-35x25'],
     occasion: 'personal',
-    price: null,
-    url: '',
   },
 ];
 
@@ -571,7 +572,7 @@ export const copy = {
   setTitle: 'Crea tu set o regalo perfecto',
   setSummaryTitle: 'Tu set',
   packsTitle: 'Packs y regalos',
-  packsHint: 'Conjuntos pensados para empezar, cuidar o regalar',
+  packsHint: 'Ideas para empezar, cuidar o regalar · o crea el tuyo',
   packagingTitle: 'Así llega tu pedido',
   quizTitle: 'Encuentra tu hoja ideal',
   anatomyTitle: 'Anatomía de la hoja',
