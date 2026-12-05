@@ -3,7 +3,7 @@
  *  ----------------------------------------------------------------------------
  *  Aquí están TODOS los cuchillos, precios, enlaces y textos del Asesor.
  *  ⚠️ Los productos marcados con  placeholder: true  son DATOS PROVISIONALES:
- *     sustituye nombre, precio y url por los reales de nihonjastore.com
+ *     sustituye nombre, precio y url por los reales de nihonyastore.com
  *     y cambia placeholder a false.
  *
  *  Tras editar:  npm run build  → vuelve a subir la carpeta dist/ a Hostinger.
@@ -12,7 +12,7 @@
 /* ---------------------------------------------------------------- Tienda -- */
 export const store = {
   name: 'Nihonja Store',
-  baseUrl: 'https://nihonjastore.com',
+  baseUrl: 'https://nihonyastore.com',
   currency: 'EUR',
   locale: 'es-ES',
   // Se añade a cada enlace de producto para medir conversiones en Analytics.
@@ -20,7 +20,7 @@ export const store = {
   // '_top'  → abre la ficha en la ventana principal (ideal si va en <iframe>)
   // '_blank'→ abre en pestaña nueva
   linkTarget: '_top',
-  collectionUrl: 'https://nihonjastore.com/collections/all',
+  collectionUrl: 'https://nihonyastore.com',
 };
 
 /* -------------------------------------------------------------- Cuchillos --
@@ -29,7 +29,8 @@ export const store = {
  *  steelType:  'inox'    → acero inoxidable, fácil cuidado
  *              'carbon'  → acero de alto carbono, para entusiastas
  *  image:      (opcional) foto en public/images/ → './images/archivo.webp'
- *  thicknessMm:(opcional) si existe se muestra «Espesor» en lugar de «Ángulo»
+ *  Ficha (opcionales; se muestran las 4 primeras que existan, en este orden):
+ *    lengthMm · steel · hrc · thicknessMm · finish · handle · angle
  *  careNote:   (opcional) texto bajo el precio; si falta se usa uno según steelType
  *  match:      qué respuestas del test favorecen a este cuchillo
  *              use  → ids de las opciones del paso 1
@@ -48,6 +49,8 @@ export const knives = [
     tagline: 'Cuchillo de chef japonés',
     lengthMm: 220,
     thicknessMm: 2.1,
+    finish: 'Alto pulido',
+    handle: 'Ébano y compuesto verde',
     steel: 'SLD · Damasco',
     steelType: 'inox', // SLD: cuidado sencillo → grupo «Mínimo mantenimiento»
     careNote: 'Lavado a mano y secado inmediato',
@@ -63,7 +66,7 @@ export const knives = [
     type: 'gyuto',
     placeholder: true,
     price: 219,
-    url: 'https://nihonjastore.com/products/gyuto-aogami-210',
+    url: 'https://nihonyastore.com/products/gyuto-aogami-210',
     image: '',
     tagline: 'Filo de forja tradicional',
     lengthMm: 210,
@@ -75,21 +78,22 @@ export const knives = [
     match: { use: ['proteinas', 'diario'], feel: ['precision', 'equilibrio'] },
   },
   {
-    id: 'santoku-165',
-    name: 'Santoku 165',
+    id: 'santoku-tsuchime-170',
+    name: 'Santoku Tsuchime 170',
     kanji: '三徳',
     type: 'santoku',
-    placeholder: true,
-    price: 119,
-    url: 'https://nihonjastore.com/products/santoku-165',
-    image: '',
-    tagline: 'Las tres virtudes',
-    lengthMm: 165,
-    steel: 'VG-10',
+    placeholder: false, // ✔ datos reales
+    price: 51,
+    url: 'https://nihonyastore.com/nihon-santoku-tsuchime-170-mm',
+    image: './images/santoku-tsuchime-170.webp',
+    tagline: 'Cuchillo japonés polivalente',
+    lengthMm: 170,
+    steel: 'Inoxidable',
+    finish: 'Martillado tsuchime',
+    handle: 'Madera Shiraki',
     steelType: 'inox',
-    hrc: '60±1',
-    angle: 15,
-    highlights: ['Compacto y ágil', 'Verdura, carne y pescado', 'Fácil cuidado'],
+    careNote: 'Lavado a mano y secado inmediato',
+    highlights: ['Verdura, carne y pescado', 'Acabado martillado', 'Mango tradicional'],
     match: { use: ['diario', 'verduras'], feel: ['equilibrio', 'precision'] },
   },
   {
@@ -99,7 +103,7 @@ export const knives = [
     type: 'santoku',
     placeholder: true,
     price: 169,
-    url: 'https://nihonjastore.com/products/santoku-shirogami-170',
+    url: 'https://nihonyastore.com/products/santoku-shirogami-170',
     image: '',
     tagline: 'Pureza del acero blanco',
     lengthMm: 170,
@@ -117,7 +121,7 @@ export const knives = [
     type: 'nakiri',
     placeholder: true,
     price: 129,
-    url: 'https://nihonjastore.com/products/nakiri-165',
+    url: 'https://nihonyastore.com/products/nakiri-165',
     image: '',
     tagline: 'Maestro de la verdura',
     lengthMm: 165,
@@ -135,7 +139,7 @@ export const knives = [
     type: 'bunka',
     placeholder: true,
     price: 159,
-    url: 'https://nihonjastore.com/products/bunka-180',
+    url: 'https://nihonyastore.com/products/bunka-180',
     image: '',
     tagline: 'Punta k-tip de precisión',
     lengthMm: 180,
@@ -153,7 +157,7 @@ export const knives = [
     type: 'petty',
     placeholder: true,
     price: 89,
-    url: 'https://nihonjastore.com/products/petty-135',
+    url: 'https://nihonyastore.com/products/petty-135',
     image: '',
     tagline: 'Precisión en la palma',
     lengthMm: 135,
@@ -171,7 +175,7 @@ export const knives = [
     type: 'pan',
     placeholder: true,
     price: 99,
-    url: 'https://nihonjastore.com/products/cuchillo-pan-240',
+    url: 'https://nihonyastore.com/products/cuchillo-pan-240',
     image: '',
     tagline: 'Corteza crujiente, miga intacta',
     lengthMm: 240,

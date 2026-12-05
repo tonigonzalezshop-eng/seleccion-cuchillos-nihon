@@ -21,6 +21,8 @@ const paths = {
   steel: <><path d="M4 20L20 4M8 20l12-12M4 16L16 4" /></>,
   diamond: <><path d="M12 3l7 9-7 9-7-9z" /></>,
   angle: <><path d="M4 20h16M4 20L16 6" /><path d="M10 20a6 6 0 0 0-1.5-4" /></>,
+  hammer: <><path d="M4 9l5-5 4 4-5 5z" /><path d="M11 10l9 9" /></>,
+  grip: <><rect x="8" y="3" width="8" height="18" rx="2" /><path d="M8 8h8M8 16h8" /></>,
   check: <><path d="M5 12l5 5 9-10" /></>,
 };
 

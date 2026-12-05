@@ -114,13 +114,14 @@ function QuizStep({ q, selected, onChoose }) {
 function Result({ answers, onRestart }) {
   const { best, alt } = recommend(answers);
   const specs = [
-    { icon: 'ruler', label: 'Longitud', value: `${best.lengthMm} mm` },
+    { icon: 'ruler', label: 'Longitud', value: best.lengthMm && `${best.lengthMm} mm` },
     { icon: 'steel', label: 'Acero', value: best.steel },
-    { icon: 'diamond', label: 'Dureza', value: `${best.hrc} HRC` },
-    best.thicknessMm
-      ? { icon: 'angle', label: 'Espesor', value: `${String(best.thicknessMm).replace('.', ',')} mm` }
-      : { icon: 'angle', label: 'Ángulo', value: `${best.angle}°` },
-  ];
+    { icon: 'diamond', label: 'Dureza', value: best.hrc && `${best.hrc} HRC` },
+    { icon: 'angle', label: 'Espesor', value: best.thicknessMm && `${String(best.thicknessMm).replace('.', ',')} mm` },
+    { icon: 'hammer', label: 'Acabado', value: best.finish },
+    { icon: 'grip', label: 'Mango', value: best.handle },
+    { icon: 'angle', label: 'Ángulo', value: best.angle && `${best.angle}°` },
+  ].filter((s) => s.value).slice(0, 4);
 
   return (
     <div>

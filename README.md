@@ -1,6 +1,6 @@
 # Asesor de Cuchillos Nihon
 
-Experiencia interactiva (React + Vite + Tailwind + Framer Motion) para [nihonjastore.com](https://nihonjastore.com):
+Experiencia interactiva (React + Vite + Tailwind + Framer Motion) para [nihonyastore.com](https://nihonyastore.com):
 
 1. **Test «Encuentra tu hoja ideal»** — 3 pasos visuales → cuchillo recomendado con precio y enlace.
 2. **Anatomía de la hoja** — Gyuto, Santoku, Nakiri y Bunka en siluetas SVG animadas: punta, filo, ángulo y movimiento de corte.

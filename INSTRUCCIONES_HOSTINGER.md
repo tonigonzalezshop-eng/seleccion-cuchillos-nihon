@@ -43,7 +43,7 @@ Se genera la carpeta **`dist/`** con archivos estáticos (`index.html`, `assets/
 2. Dentro de `public_html/` crea una carpeta, por ejemplo **`asesor`**.
 3. Sube **el contenido** de `dist/` (no la carpeta en sí) a `public_html/asesor/`.
    - Truco: comprime el contenido de `dist/` en un `.zip`, súbelo y usa «Extraer».
-4. Abre `https://nihonjastore.com/asesor/` para comprobarlo.
+4. Abre `https://nihonyastore.com/asesor/` para comprobarlo.
 
 > Si tu tienda NO está alojada en Hostinger (p. ej. Shopify), sube la carpeta a un subdominio de Hostinger (p. ej. `asesor.tudominio.com`) y usa la opción iframe del punto 5.
 
@@ -52,14 +52,14 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
 ## 5. Integrar en la tienda
 
 ### Opción A — Página completa
-Enlaza directamente a `https://nihonjastore.com/asesor/` desde el menú o desde las fichas de producto.
+Enlaza directamente a `https://nihonyastore.com/asesor/` desde el menú o desde las fichas de producto.
 
 ### Opción B — Incrustar con `<iframe>` (altura automática)
 Pega este bloque en un bloque HTML personalizado de la página donde quieras mostrarlo:
 
 ```html
 <iframe id="nihon-asesor"
-        src="https://nihonjastore.com/asesor/?embed=1"
+        src="https://nihonyastore.com/asesor/?embed=1"
         title="Asesor de Cuchillos Nihon"
         style="width:100%;border:0;display:block;min-height:900px;background:#0F0F11"
         loading="lazy"></iframe>
