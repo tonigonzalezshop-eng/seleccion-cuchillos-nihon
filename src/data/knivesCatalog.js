@@ -325,6 +325,16 @@ export const accessories = [
     image: './images/tabla-acacia-mango-41x22.webp',
     specs: ['Acacia natural', '41 × 22 cm', 'Grosor 1,9 cm', 'Asa para colgar'],
   },
+  {
+    id: 'piedra-hezhen-3000-10000',
+    care: 'stone',
+    category: 'Piedra de afilar',
+    name: 'Piedras HEZHEN grano 3000 / 10000',
+    price: 49.99,
+    url: 'https://nihonyastore.com/piedra-de-afilar-hezhen-grano-3000-10000',
+    image: './images/piedra-hezhen-3000-10000.webp',
+    specs: ['#3000 afilado fino', '#10000 pulido espejo', 'Solo con agua', 'Con estuche'],
+  },
 ];
 
 /* ------------------------------------------------------- Textos de la UI -- */
