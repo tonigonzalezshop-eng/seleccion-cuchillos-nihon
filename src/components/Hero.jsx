@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { copy } from '../data/knivesCatalog.js';
+import { copy, quiz, anatomyOrder, careGuide } from '../data/knivesCatalog.js';
 import Icon from './Icons.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
@@ -39,9 +39,9 @@ export default function Hero() {
             <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </a>
           <div className="flex items-center gap-4 text-[10px] uppercase tracking-luxe text-ivory-dim">
-            <span>3 pasos</span><span className="h-1 w-1 rounded-full bg-gold" />
-            <span>4 hojas</span><span className="h-1 w-1 rounded-full bg-gold" />
-            <span>4 gestos</span>
+            <span>{quiz.length} pasos</span><span className="h-1 w-1 rounded-full bg-gold" />
+            <span>{anatomyOrder.length} hojas</span><span className="h-1 w-1 rounded-full bg-gold" />
+            <span>{careGuide.length} gestos</span>
           </div>
         </motion.div>
       </div>

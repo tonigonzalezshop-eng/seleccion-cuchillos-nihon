@@ -19,12 +19,12 @@ export default function Nav() {
     <nav className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? 'border-b border-white/5 bg-sumi/85 backdrop-blur-md' : ''}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <a href={store.baseUrl} target={store.linkTarget} className="flex items-center gap-2">
-          <span className="font-jp text-lg text-gold">日</span>
-          <span className="font-serif text-xl tracking-wide text-ivory">{copy.brand}</span>
+          <span className="hidden font-jp text-lg text-gold sm:inline">日</span>
+          <span className="font-serif text-base tracking-wide text-ivory sm:text-xl">{copy.brand}</span>
         </a>
-        <div className="flex items-center gap-5 sm:gap-8">
+        <div className="ml-4 flex items-center gap-3 sm:gap-8">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-[10px] uppercase tracking-luxe text-ivory-muted transition hover:text-gold sm:text-xs">
+            <a key={l.href} href={l.href} className="text-[9px] uppercase tracking-[0.18em] text-ivory-muted transition hover:text-gold sm:text-xs sm:tracking-luxe">
               {l.label}
             </a>
           ))}

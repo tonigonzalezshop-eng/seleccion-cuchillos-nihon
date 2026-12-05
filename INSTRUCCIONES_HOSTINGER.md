@@ -37,31 +37,36 @@ npm run build
 
 Se genera la carpeta **`dist/`** con archivos estáticos (`index.html`, `assets/`, `favicon.svg`). Gracias a `base: './'` en `vite.config.js`, todas las rutas son relativas: funciona en cualquier carpeta y dentro de un `<iframe>`.
 
-## 4. Subir a Hostinger
+## 4. Dónde alojar el asesor
 
-1. hPanel → **Sitios web** → tu dominio → **Administrador de archivos**.
-2. Dentro de `public_html/` crea una carpeta, por ejemplo **`asesor`**.
-3. Sube **el contenido** de `dist/` (no la carpeta en sí) a `public_html/asesor/`.
-   - Truco: comprime el contenido de `dist/` en un `.zip`, súbelo y usa «Extraer».
-4. Abre `https://nihonyastore.com/asesor/` para comprobarlo.
+Tu tienda está hecha con el **Creador de sitios web de Hostinger**. Ese tipo de web no permite subir archivos sueltos, así que el asesor se aloja aparte y luego se **incrusta** en la tienda (punto 5).
 
-> Si tu tienda NO está alojada en Hostinger (p. ej. Shopify), sube la carpeta a un subdominio de Hostinger (p. ej. `asesor.tudominio.com`) y usa la opción iframe del punto 5.
+### Opción 1 — Subdominio en un plan de Hosting web de Hostinger (recomendada)
+Si tienes (o contratas) un plan de **Hosting web** (Premium, Business…):
+
+1. hPanel → **Sitios web** → **Añadir sitio web** → «Sitio vacío» y elige el subdominio **`asesor.nihonyastore.com`**
+   (o hPanel → **Dominios** → **Subdominios** si el dominio ya está en el plan de hosting).
+2. Abre el **Administrador de archivos** de ese sitio y entra en `public_html/`.
+3. Sube el archivo **`asesor-nihonyastore.zip`**, haz clic derecho → **Extraer** (debe quedar `index.html` directamente dentro de `public_html/`).
+4. Abre `https://asesor.nihonyastore.com/` para comprobarlo.
+
+### Opción 2 — Sin plan de hosting
+Cualquier alojamiento de webs estáticas sirve (por ejemplo, Netlify Drop o Cloudflare Pages: arrastras la carpeta descomprimida y te dan una dirección). Usa esa dirección en lugar de `https://asesor.nihonyastore.com/` en el punto 5.
 
 Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido de `dist/` (sobrescribiendo).
 
-## 5. Integrar en la tienda
+## 5. Integrar en la tienda (Creador de sitios web)
 
-### Opción A — Página completa
-Enlaza directamente a `https://nihonyastore.com/asesor/` desde el menú o desde las fichas de producto.
-
-### Opción B — Incrustar con `<iframe>` (altura automática)
-Pega este bloque en un bloque HTML personalizado de la página donde quieras mostrarlo:
+### Opción A — Página propia con el asesor incrustado (recomendada)
+1. En el editor: **Páginas** → **Añadir página** → en blanco, por ejemplo «Asesor de cuchillos».
+2. **Añadir elemento** (+) → **Insertar código** (*Embed code*).
+3. Pega este código y pulsa **Aplicar**:
 
 ```html
 <iframe id="nihon-asesor"
-        src="https://nihonyastore.com/asesor/?embed=1"
+        src="https://asesor.nihonyastore.com/?embed=1"
         title="Asesor de Cuchillos Nihon"
-        style="width:100%;border:0;display:block;min-height:900px;background:#0F0F11"
+        style="width:100%;height:2900px;border:0;display:block;background:#0F0F11"
         loading="lazy"></iframe>
 <script>
   window.addEventListener('message', function (e) {
@@ -72,8 +77,15 @@ Pega este bloque en un bloque HTML personalizado de la página donde quieras mos
 </script>
 ```
 
+4. Estira el bloque de código para que ocupe todo el ancho y **arrastra su altura** hasta que el asesor se vea entero (≈ 2 900 px en ordenador). Revisa también la vista móvil del editor.
+5. Añade la página al menú y, si quieres, un botón «¿Qué cuchillo elijo?» en las fichas de producto que lleve a ella.
+6. **Publicar**.
+
+### Opción B — Enlace directo
+Pon en el menú un enlace a `https://asesor.nihonyastore.com/` (sin `?embed=1`: se ve completo, con portada).
+
 - `?embed=1` oculta la cabecera y la portada (hero) para que encaje dentro de tu página. Quítalo si quieres mostrarlo completo.
-- El script ajusta la altura del iframe automáticamente (sin barras de scroll dobles).
+- El script ajusta la altura del iframe automáticamente. Dentro del Creador de sitios web el bloque de código tiene su propia altura: ajústala a mano (paso 4).
 - Los botones «Ver en la tienda» abren la ficha en la ventana principal (`linkTarget: '_top'`).
 
 ## 6. Estructura del proyecto
@@ -95,6 +107,6 @@ src/
 | Problema | Causa / solución |
 |---|---|
 | Página en blanco | Subiste la carpeta `dist` en vez de su contenido, o falta `assets/`. |
-| Los botones no abren la tienda dentro del iframe | Usa `linkTarget: '_top'` y no añadas `sandbox` al iframe (o incluye `allow-top-navigation-by-user-activation`). |
-| El iframe no ajusta la altura | Comprueba que pegaste también el `<script>` del punto 5B. |
+| Los botones «Ver en la tienda» no hacen nada dentro de la tienda | El bloque «Insertar código» puede bloquear la navegación de la ventana principal: en `knivesCatalog.js` cambia `linkTarget: '_top'` por `'_blank'` (abrirá la ficha en pestaña nueva), recompila y vuelve a subir. |
+| El iframe no ajusta la altura | Ajusta a mano la altura del bloque «Insertar código» en el editor (punto 5A, paso 4). |
 | Cambié precios y no se ven | Ejecuta `npm run build` de nuevo y vuelve a subir; limpia la caché (hPanel → Caché). |

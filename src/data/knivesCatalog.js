@@ -2,9 +2,8 @@
  *  knivesCatalog.js — ÚNICO archivo que necesitas editar.
  *  ----------------------------------------------------------------------------
  *  Aquí están TODOS los cuchillos, precios, enlaces y textos del Asesor.
- *  ⚠️ Los productos marcados con  placeholder: true  son DATOS PROVISIONALES:
- *     sustituye nombre, precio y url por los reales de nihonyastore.com
- *     y cambia placeholder a false.
+ *  Todos los productos son reales (nihonyastore.com). Para añadir uno nuevo,
+ *  copia un bloque { ... } de la lista «knives» y cambia sus datos.
  *
  *  Tras editar:  npm run build  → vuelve a subir la carpeta dist/ a Hostinger.
  * ==========================================================================*/
@@ -57,7 +56,7 @@ export const knives = [
     hrc: '62±2',
     angle: 15,
     highlights: ['Todo uso diario', 'Carne, pescado y verdura', 'Mango de ébano'],
-    match: { use: ['diario', 'proteinas'], feel: ['equilibrio', 'precision'] },
+    match: { use: ['proteinas', 'diario'], feel: ['equilibrio', 'precision', 'contundencia'] },
   },
   {
     id: 'gyuto-jp-155',
@@ -80,7 +79,7 @@ export const knives = [
     steelType: 'carbon', // ZDP-189: acero en polvo muy duro → grupo «Ritual / entusiasta»
     careNote: 'Acero en polvo muy duro · evitar golpes y torsiones',
     highlights: ['Filo de larga duración', 'Precisión en todo uso', 'Acero en polvo ZDP-189'],
-    match: { use: ['diario', 'proteinas'], feel: ['precision', 'equilibrio'] },
+    match: { use: ['diario', 'proteinas'], feel: ['precision', 'equilibrio', 'contundencia'] },
   },
   {
     id: 'santoku-tsuchime-170',
@@ -99,25 +98,7 @@ export const knives = [
     steelType: 'inox',
     careNote: 'Lavado a mano y secado inmediato',
     highlights: ['Verdura, carne y pescado', 'Acabado martillado', 'Mango tradicional'],
-    match: { use: ['diario', 'verduras'], feel: ['equilibrio', 'precision'] },
-  },
-  {
-    id: 'santoku-shirogami-170',
-    name: 'Santoku Shirogami 170',
-    kanji: '三徳',
-    type: 'santoku',
-    placeholder: true,
-    price: 169,
-    url: 'https://nihonyastore.com/products/santoku-shirogami-170',
-    image: '',
-    tagline: 'Pureza del acero blanco',
-    lengthMm: 170,
-    steel: 'Shirogami #2',
-    steelType: 'carbon',
-    hrc: '61±1',
-    angle: 13,
-    highlights: ['Afilado sencillo', 'Acabado kurouchi', 'Uso diario'],
-    match: { use: ['diario', 'verduras'], feel: ['equilibrio'] },
+    match: { use: ['diario', 'verduras'], feel: ['precision', 'equilibrio'] },
   },
   {
     id: 'nakiri-jp-168',
@@ -183,6 +164,26 @@ export const knives = [
     match: { use: ['proteinas'], feel: ['precision'] },
   },
   {
+    id: 'yanagiba-aogami-240',
+    name: 'Yanagiba Aogami n.º 2 · 240',
+    kanji: '柳刃',
+    type: 'yanagiba',
+    placeholder: false, // ✔ datos reales
+    price: 345,
+    url: 'https://nihonyastore.com/nihon-yanagiba-aogami-no-2-240-mm',
+    image: './images/yanagiba-aogami-240.webp',
+    tagline: 'Sashimi en formato manejable',
+    lengthMm: 240,
+    steel: 'Aogami #2',
+    hrc: '61–63',
+    finish: 'Pulido tradicional',
+    handle: 'Madera tradicional',
+    steelType: 'carbon',
+    careNote: 'Acero al carbono · no inoxidable, secar al momento',
+    highlights: ['Sashimi y sushi', 'Hoja de 240 mm, más manejable', 'Desarrolla pátina'],
+    match: { use: ['proteinas'], feel: ['precision', 'equilibrio'] },
+  },
+  {
     id: 'small-deba-tsuchime-120',
     name: 'Small Deba Tsuchime 120',
     kanji: '出刃',
@@ -199,25 +200,7 @@ export const knives = [
     steelType: 'inox',
     careNote: 'Lavado a mano y secado inmediato',
     highlights: ['Pescado pequeño', 'Cortes controlados', 'Hoja compacta'],
-    match: { use: ['proteinas'], feel: ['precision', 'equilibrio'] },
-  },
-  {
-    id: 'pan-240',
-    name: 'Cuchillo de Pan 240',
-    kanji: 'パン切',
-    type: 'pan',
-    placeholder: true,
-    price: 99,
-    url: 'https://nihonyastore.com/products/cuchillo-pan-240',
-    image: '',
-    tagline: 'Corteza crujiente, miga intacta',
-    lengthMm: 240,
-    steel: 'Molibdeno-Vanadio',
-    steelType: 'inox',
-    hrc: '58±1',
-    angle: 15,
-    highlights: ['Filo dentado', 'Pan y bizcocho', 'Sin aplastar'],
-    match: { use: ['reposteria'], feel: ['contundencia', 'equilibrio'] },
+    match: { use: ['proteinas'], feel: ['contundencia'] },
   },
 ];
 
@@ -232,7 +215,6 @@ export const quiz = [
       { id: 'proteinas', label: 'Carne y pescado', hint: 'Cortes precisos', icon: 'fish' },
       { id: 'verduras', label: 'Verduras', hint: 'Picado rápido', icon: 'leaf' },
       { id: 'diario', label: 'De todo', hint: 'Uso diario versátil', icon: 'bowl' },
-      { id: 'reposteria', label: 'Pan y repostería', hint: 'Cortezas y bizcochos', icon: 'bread' },
     ],
   },
   {
@@ -283,8 +265,19 @@ export const anatomy = {
     angle: 12, motion: 'push', motionLabel: 'Empuje + punta', length: '165–190 mm',
     bestFor: ['Verdura', 'Detalle', 'Todo uso'],
   },
+  deba: {
+    label: 'Deba', kanji: '出刃', tip: 'Punta robusta', curve: 'Vientre curvo',
+    angle: 15, motion: 'chop', motionLabel: 'Corte controlado', length: '105–210 mm',
+    bestFor: ['Pescado', 'Limpieza', 'Porciones'],
+  },
+  yanagiba: {
+    label: 'Yanagiba', kanji: '柳刃', tip: 'Punta afilada', curve: 'Filo largo y recto',
+    angle: 15, motion: 'pull', motionLabel: 'Tirón largo', length: '210–330 mm',
+    bestFor: ['Sashimi', 'Sushi', 'Filetes finos'],
+  },
 };
-export const anatomyOrder = ['gyuto', 'santoku', 'nakiri', 'bunka'];
+// Hojas que aparecen en el comparador (Bunka está definido arriba: añádelo aquí cuando lo vendas).
+export const anatomyOrder = ['gyuto', 'santoku', 'nakiri', 'deba', 'yanagiba'];
 
 /* ------------------------------------------------------ Guía de cuidado -- */
 export const careGuide = [

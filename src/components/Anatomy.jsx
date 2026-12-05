@@ -16,10 +16,11 @@ export default function Anatomy() {
         <SectionTitle index="二" title={copy.anatomyTitle} />
 
         {/* Selector */}
-        <div role="tablist" className="mx-auto mb-12 grid max-w-xl grid-cols-4 rounded-full border border-white/10 bg-sumi p-1">
+        <div role="tablist" className="mx-auto mb-12 grid max-w-2xl rounded-full border border-white/10 bg-sumi p-1"
+          style={{ gridTemplateColumns: `repeat(${anatomyOrder.length}, minmax(0, 1fr))` }}>
           {anatomyOrder.map((key) => (
             <button key={key} role="tab" aria-selected={current === key} onClick={() => setCurrent(key)}
-              className="relative rounded-full py-2.5 text-xs uppercase tracking-widest sm:text-sm">
+              className="relative rounded-full py-2.5 text-[10px] uppercase tracking-wide sm:text-sm sm:tracking-widest">
               {current === key && (
                 <motion.span layoutId="pill" className="absolute inset-0 rounded-full bg-gold" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
               )}
@@ -141,6 +142,7 @@ const motions = {
   rock: { animate: { rotate: [0, -12, 0] }, style: { originX: 0.95, originY: 0.75 } },
   push: { animate: { x: [-14, 12, -14], y: [-6, 3, -6] }, style: {} },
   chop: { animate: { y: [-16, 4, -16] }, style: {} },
+  pull: { animate: { x: [16, -16, 16], y: [-3, 2, -3] }, style: {} },
 };
 
 function MotionMini({ motion: m, type }) {
@@ -148,7 +150,7 @@ function MotionMini({ motion: m, type }) {
   return (
     <div className="relative flex h-full w-full items-end justify-center pb-2">
       <motion.div className="w-[78%]" animate={cfg.animate} style={cfg.style}
-        transition={{ duration: m === 'chop' ? 0.9 : 1.6, repeat: Infinity, ease: 'easeInOut' }}>
+        transition={{ duration: m === 'chop' ? 0.9 : m === 'pull' ? 2 : 1.6, repeat: Infinity, ease: 'easeInOut' }}>
         <Blade type={type} animateKey={`mot-${type}`} glow={false} className="w-full" />
       </motion.div>
       <span className="absolute bottom-1 left-[8%] right-[8%] h-[3px] rounded bg-[#5A4530]" />
