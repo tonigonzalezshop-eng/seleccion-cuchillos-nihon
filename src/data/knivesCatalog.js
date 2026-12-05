@@ -24,7 +24,7 @@ export const store = {
 };
 
 /* -------------------------------------------------------------- Cuchillos --
- *  type:       gyuto | santoku | nakiri | bunka | petty | pan
+ *  type:       gyuto | santoku | nakiri | bunka | deba | petty | pan
  *              (define la silueta SVG que se dibuja)
  *  steelType:  'inox'    → acero inoxidable, fácil cuidado
  *              'carbon'  → acero de alto carbono, para entusiastas
@@ -136,22 +136,23 @@ export const knives = [
     match: { use: ['verduras'], feel: ['contundencia', 'equilibrio'] },
   },
   {
-    id: 'petty-135',
-    name: 'Petty 135',
-    kanji: 'ペティ',
-    type: 'petty',
-    placeholder: true,
-    price: 89,
-    url: 'https://nihonyastore.com/products/petty-135',
-    image: '',
-    tagline: 'Precisión en la palma',
-    lengthMm: 135,
-    steel: 'VG-10',
+    id: 'small-deba-tsuchime-120',
+    name: 'Small Deba Tsuchime 120',
+    kanji: '出刃',
+    type: 'deba',
+    placeholder: false, // ✔ datos reales
+    price: 44,
+    url: 'https://nihonyastore.com/small-deba-tsuchime-120-mm',
+    image: './images/small-deba-tsuchime-120.webp',
+    tagline: 'Compacto para pescado',
+    lengthMm: 120,
+    steel: 'Inoxidable',
+    finish: 'Martillado tsuchime',
+    handle: 'Madera Shiraki',
     steelType: 'inox',
-    hrc: '60±1',
-    angle: 15,
-    highlights: ['Fruta y guarnición', 'Trabajo fino', 'Ligero'],
-    match: { use: ['proteinas', 'reposteria'], feel: ['precision'] },
+    careNote: 'Lavado a mano y secado inmediato',
+    highlights: ['Pescado pequeño', 'Cortes controlados', 'Hoja compacta'],
+    match: { use: ['proteinas'], feel: ['precision', 'equilibrio'] },
   },
   {
     id: 'pan-240',
