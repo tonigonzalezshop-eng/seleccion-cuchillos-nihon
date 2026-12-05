@@ -24,13 +24,14 @@ src/data/knivesCatalog.js
 
 | Bloque | Qué controla |
 |---|---|
-| `accessories` | Complementos. `line` es la frase de 1 línea del configurador. Con `placeholder: true` el producto sale como «Próximamente» y no se puede elegir (ahora mismo, el **aceite de camelia**). |
+| `accessories` | Complementos. `line` es la frase de 1 línea del configurador. Con `placeholder: true` el producto se oculta en todas partes. |
 | `occasions` | Paso 1 (Para mí / Regalo especial / Regalo para chef): texto de ejemplo y kanji del sello de la tarjeta. |
 | `ritualItems` | Paso 3: qué complementos se ofrecen y en qué orden. |
-| `presentations` | Paso 4: Caja NIHON (incluida) y **kiribako** (`available: false` = «Próximamente»). Para activarlo: `available: true`, `price`, `url` e `image`. |
+| `delivery` | Paso 4 «Así lo recibirás»: cada cuchillo en su Caja NIHON envuelta en furoshiki y los complementos en su caja original (solo informativo). |
 | `wrapItems` | Paso 4: furoshiki opcionales a elegir. |
-| `configurator` | Textos de los pasos, longitud máxima de la dedicatoria y `linkTarget` de los botones de compra del resumen (`'_blank'` = pestaña nueva, para no perder el set). |
-| `packs` | Packs cerrados: `items` (ids de productos), `occasion` y `presentation` que se preseleccionan al personalizar. `price: null` muestra la suma; un número menor se muestra con la suma tachada. `url`: si creas el pack como producto en la tienda, pega aquí su enlace y «Comprar pack» irá directo a él. Si se deja vacío, abre el resumen del configurador con esos productos. **Un precio rebajado solo tiene sentido si el pack tiene `url` propia**: sin ella, el cliente compra pieza a pieza a precio normal. |
+| `configurator` | Textos de los pasos, longitud máxima de la dedicatoria, `dedicationNote` y `linkTarget` de los botones de compra del resumen (`'_blank'` = pestaña nueva, para no perder el set). |
+| `store.contact` | **Dedicatoria.** El carrito no tiene campo de notas, así que el cliente la envía por WhatsApp o email desde el resumen. Pon `whatsapp` (con prefijo y sin «+» ni espacios, p. ej. `'34600111222'`) y/o `email`. Si los dos están vacíos, la dedicatoria no aparece. |
+| `packs` | Packs cerrados: `items` (ids de productos) y `occasion`, que se preselecciona al personalizar. `price: null` muestra la suma; un número menor se muestra con la suma tachada. `url`: si creas el pack como producto en la tienda, pega aquí su enlace y «Comprar pack» irá directo a él. Si se deja vacío, abre el resumen del configurador con esos productos. **Un precio rebajado solo tiene sentido si el pack tiene `url` propia**: sin ella, el cliente compra pieza a pieza a precio normal. |
 
 El set que arma cada cliente se guarda en su navegador (`localStorage`), así que lo encuentra igual si vuelve a la página.
 
@@ -80,7 +81,6 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
 <iframe id="nihon-asesor"
         src="https://asesor.nihonyastore.com/?embed=1"
         title="Asesor de Cuchillos Nihon"
-        allow="clipboard-write"
         style="width:100%;height:6600px;border:0;display:block;background:#0F0F11"
         loading="lazy"></iframe>
 <script>
@@ -113,7 +113,7 @@ Pon en el menú un enlace a `https://asesor.nihonyastore.com/` (sin `?embed=1`: 
 - `?embed=1` oculta la cabecera y la portada (hero) para que encaje dentro de tu página. Quítalo si quieres mostrarlo completo.
 - El script ajusta la altura del iframe automáticamente. Dentro del Creador de sitios web el bloque de código tiene su propia altura: ajústala a mano (paso 4).
 - Los botones «Ver en la tienda» abren la ficha en la ventana principal (`linkTarget: '_top'`).
-- En el resumen de «Crea tu set», cada pieza se abre en una pestaña nueva para añadirla a la cesta sin perder el set. El botón «Copiar resumen y dedicatoria» copia el pedido y la dedicatoria para pegarlos en las notas del pedido (por eso el iframe lleva `allow="clipboard-write"`).
+- En el resumen de «Crea tu set», cada pieza se abre en una pestaña nueva para añadirla a la cesta sin perder el set.
 
 ## 6. Estructura del proyecto
 
@@ -126,7 +126,7 @@ src/
     Care.jsx              Guía de cuidado en 4 gestos + Complementos
     Packs.jsx             Packs y regalos (bajo Complementos)
     Configurator.jsx      Crea tu set / Regalo (4 pasos + resumen)
-    SetArt.jsx            Tarjeta de dedicatoria, kiribako, collage de fotos
+    SetArt.jsx            Tarjeta de dedicatoria y collage de fotos
     ModeTabs.jsx          Pestañas Asesor ↔ Crea tu set
     Packaging.jsx         Así llega tu pedido
     Blade.jsx             Siluetas técnicas SVG de cada tipo de hoja
@@ -141,6 +141,5 @@ src/
 | Página en blanco | Subiste la carpeta `dist` en vez de su contenido, o falta `assets/`. |
 | Los botones «Ver en la tienda» no hacen nada dentro de la tienda | El bloque «Insertar código» puede bloquear la navegación de la ventana principal: en `knivesCatalog.js` cambia `linkTarget: '_top'` por `'_blank'` (abrirá la ficha en pestaña nueva), recompila y vuelve a subir. |
 | El iframe no ajusta la altura | Ajusta a mano la altura del bloque «Insertar código» en el editor (punto 5A, paso 4). |
-| «Copiar resumen» no copia | Falta `allow="clipboard-write"` en el `<iframe>` (punto 5). |
 | En «Crea tu set» hay mucho hueco debajo | El bloque tiene la altura del asesor completo: usa la página propia con `?modo=set` (punto 5). |
 | Cambié precios y no se ven | Ejecuta `npm run build` de nuevo y vuelve a subir; limpia la caché (hPanel → Caché). |

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
-import { copy, gift, packs, presentations, store } from '../data/knivesCatalog.js';
-import { availableProducts, formatPrice, productLink, sumPrices } from '../utils.js';
+import { copy, gift, packs, store } from '../data/knivesCatalog.js';
+import { availableProducts, formatPrice, isKnife, productLink, sumPrices } from '../utils.js';
 import { useMode } from '../mode.js';
 import Icon from './Icons.jsx';
 import { GiftIcon } from './Packaging.jsx';
@@ -36,7 +36,7 @@ function PackCard({ pack, i }) {
   const { openSet } = useMode();
   const sum = sumPrices(pack.products);
   const price = pack.price ?? sum;
-  const pres = presentations.find((x) => x.id === pack.presentation && x.available) || presentations.find((x) => x.available);
+  const hasKnife = pack.products.some(isKnife);
   const buy = () => openSet({ ...pack, step: 4 });
   const customise = () => openSet({ ...pack, step: 0 });
 
@@ -71,7 +71,7 @@ function PackCard({ pack, i }) {
         </ul>
         <p className="mt-4 flex items-start gap-2 text-xs text-gold-light">
           <GiftIcon className="h-4 w-4 shrink-0" />
-          <span>Presentado en {pres?.name}{gift.enabled ? ` · ${lcFirst(gift.short)} incluido` : ''}</span>
+          <span>{hasKnife ? 'Cuchillo en Caja NIHON con furoshiki' : 'Cada pieza en su caja original'}{gift.enabled ? ` · ${lcFirst(gift.short)} incluido` : ''}</span>
         </p>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-5 pt-7">

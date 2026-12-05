@@ -20,6 +20,12 @@ export const store = {
   // '_blank'→ abre en pestaña nueva
   linkTarget: '_top',
   collectionUrl: 'https://nihonyastore.com',
+  // Dedicatoria: el carrito no tiene campo de notas, así que el cliente la envía
+  // por WhatsApp o email desde el resumen. Mientras los dos estén vacíos, la
+  // dedicatoria no se muestra.
+  //   whatsapp: número con prefijo y sin espacios ni «+», p. ej. '34600111222'
+  //   email:    dirección de atención al cliente
+  contact: { whatsapp: '', email: '' },
 };
 
 /* -------------------------------------------------------------- Cuchillos --
@@ -306,8 +312,7 @@ export const careGuide = [
  *  note: (opcional) frase corta destacada bajo el nombre
  *  specs: 2–4 datos cortos que se muestran como etiquetas
  *  line: explicación de 1 línea (se usa en «Crea tu set»)
- *  placeholder: true → producto aún no disponible: se muestra como «Próximamente»
- *               en el configurador y NO aparece en la rejilla de complementos ni suma al total.
+ *  placeholder: true → producto aún no disponible: no aparece en ningún sitio.
  * -------------------------------------------------------------------------*/
 export const accessories = [
   {
@@ -405,20 +410,6 @@ export const accessories = [
     image: './images/panuelo-azul-calma.webp',
     specs: ['70 × 70 cm', 'Olas seigaiha doradas', 'Furoshiki reutilizable'],
   },
-  {
-    // ⚠️ PROVISIONAL: pásame precio, enlace y foto y cambia placeholder a false
-    id: 'aceite-camelia',
-    line: 'Una gota tras secar: protege el acero del óxido',
-    placeholder: true,
-    care: 'dry',
-    kanji: '椿油',
-    category: 'Aceite de cuidado',
-    name: 'Aceite de camelia (tsubaki)',
-    price: 0,
-    url: '',
-    image: '',
-    specs: ['Aceite puro de camelia', 'Para acero al carbono'],
-  },
 ];
 
 /* ---------------------------------------------- Packaging y regalo --
@@ -458,42 +449,29 @@ export const occasions = [
 ];
 
 /* Paso 3 · Ritual de cuidado: ids de «accessories» que se ofrecen (en este orden).
- *  Los que tengan placeholder: true salen como «Próximamente». */
+ */
 export const ritualItems = [
   'piedra-xinzuo-1000-5000',
   'piedra-hezhen-3000-10000',
-  'aceite-camelia',
   'tabla-acacia-35x25',
   'tabla-acacia-mango-41x22',
   'delantal-heritage',
 ];
 
-/* Paso 4 · Presentación.
- *  price: suplemento (0 = incluido) · available: false → «Próximamente», no se puede elegir.
- *  image: foto opcional (si no hay, se dibuja una ilustración). */
-export const presentations = [
-  {
-    id: 'estandar',
+/* Paso 4 · Presentación: cómo llega cada cosa (solo informativo, no suma al precio). */
+export const delivery = {
+  knife: {
     kanji: '箱',
-    name: 'Caja NIHON',
-    line: 'Negro mate con relieve, interior en satén',
-    price: 0,
-    available: true,
-    url: '',
-    image: './images/packaging-caja-cerrada.webp',
+    title: 'Cada cuchillo, en su Caja NIHON',
+    line: 'Negro mate con relieve e interior en satén, envuelta en un furoshiki',
+    images: ['./images/packaging-caja-abierta.webp', './images/packaging-furoshiki-negro.webp'],
   },
-  {
-    // ⚠️ PROVISIONAL: pásame precio, enlace y foto y cambia available a true
-    id: 'kiribako',
-    kanji: '桐箱',
-    name: 'Caja de paulownia · kiribako',
-    line: 'Madera de paulownia con lazo mizuhiki anudado a mano',
-    price: 0,
-    available: false,
-    url: '',
-    image: '',
+  others: {
+    kanji: '品',
+    title: 'Complementos en su caja original',
+    line: 'Piedras, tablas y delantal llegan en su propio embalaje',
   },
-];
+};
 
 /* Paso 4 (opcional) · Furoshiki a elegir: ids de «accessories». */
 export const wrapItems = ['panuelo-marfil-renacer', 'panuelo-negro-circulo', 'panuelo-azul-calma'];
@@ -504,11 +482,13 @@ export const configurator = {
   // para no perder el set mientras se añade todo al carrito.
   linkTarget: '_blank',
   maxMessage: 160, // caracteres máximos de la dedicatoria
+  // Texto que acompaña a los botones de enviar la dedicatoria (resumen final)
+  dedicationNote: 'Haz tu pedido y envíanos la dedicatoria con tu nombre: la incluiremos en el paquete',
   steps: [
     { id: 'motivo', kanji: '由', label: 'Motivo', question: '¿Para quién es?' },
     { id: 'hoja', kanji: '刃', label: 'Hoja', question: 'Elige la hoja principal', hint: 'Puedes elegir más de una' },
     { id: 'ritual', kanji: '研', label: 'Ritual', question: 'Completa el ritual de cuidado', hint: 'Opcional' },
-    { id: 'presentacion', kanji: '包', label: 'Presentación', question: '¿Cómo lo presentamos?' },
+    { id: 'presentacion', kanji: '包', label: 'Presentación', question: 'Así lo recibirás' },
   ],
 };
 
@@ -519,7 +499,7 @@ export const configurator = {
  *         Si pones un número menor, se muestra tachado el precio por separado.
  *  url:   '' → «Comprar pack» abre el resumen del set con estos productos.
  *         Si creas el pack como producto en la tienda, pega aquí su enlace.
- *  occasion / presentation: se preseleccionan al pulsar «Personalizar este pack».
+ *  occasion: motivo que se preselecciona al pulsar «Personalizar».
  * =========================================================================*/
 export const packs = [
   {
@@ -529,7 +509,6 @@ export const packs = [
     tagline: 'Tu primer cuchillo japonés, listo para durar',
     items: ['santoku-tsuchime-170', 'tabla-acacia-35x25', 'piedra-xinzuo-1000-5000'],
     occasion: 'personal',
-    presentation: 'estandar',
     price: null,
     url: '',
   },
@@ -538,9 +517,8 @@ export const packs = [
     kanji: '研',
     name: 'Pack Ritual de Mantenimiento',
     tagline: 'Del filo perdido al pulido espejo',
-    items: ['piedra-xinzuo-1000-5000', 'piedra-hezhen-3000-10000', 'aceite-camelia'],
+    items: ['piedra-xinzuo-1000-5000', 'piedra-hezhen-3000-10000'],
     occasion: 'personal',
-    presentation: 'estandar',
     price: null,
     url: '',
   },
@@ -551,7 +529,6 @@ export const packs = [
     tagline: 'El set completo para quien vive la cocina',
     items: ['gyuto-jp-155', 'piedra-hezhen-3000-10000', 'tabla-acacia-mango-41x22', 'delantal-heritage'],
     occasion: 'chef',
-    presentation: 'kiribako',
     price: null,
     url: '',
   },
@@ -562,7 +539,6 @@ export const packs = [
     tagline: 'Desespinar, filetear y cortar sashimi',
     items: ['small-deba-tsuchime-120', 'yanagiba-jp-126', 'tabla-acacia-35x25'],
     occasion: 'personal',
-    presentation: 'estandar',
     price: null,
     url: '',
   },

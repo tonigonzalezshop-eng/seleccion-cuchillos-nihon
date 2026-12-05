@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
-  knives, occasions, ritualItems, presentations, wrapItems, configurator as cfg, copy, gift, store,
+  knives, occasions, ritualItems, delivery, wrapItems, configurator as cfg, copy, gift, store,
 } from '../data/knivesCatalog.js';
 import { findProduct, availableProducts, isKnife, sumPrices, formatPrice, productLink } from '../utils.js';
 import { useMode } from '../mode.js';
 import Icon from './Icons.jsx';
 import SectionTitle from './SectionTitle.jsx';
 import { GiftIcon } from './Packaging.jsx';
-import { DedicationCard, KiribakoArt, Name, ProductThumb, SetCollage, lcFirst } from './SetArt.jsx';
+import { DedicationCard, Name, ProductThumb, SetCollage, lcFirst } from './SetArt.jsx';
 
 const ease = [0.22, 1, 0.36, 1];
 const slide = {
@@ -18,10 +18,10 @@ const slide = {
 };
 
 const SUMMARY = cfg.steps.length; // índice del resumen final
-const EMPTY = { step: 0, occasion: '', to: '', message: '', from: '', knives: [], ritual: [], presentation: '', wrap: '' };
+const EMPTY = { step: 0, occasion: '', to: '', message: '', from: '', knives: [], ritual: [], wrap: '' };
 
-const firstPresentation = () => presentations.find((p) => p.available)?.id || '';
-const validPresentation = (id) => (presentations.some((p) => p.id === id && p.available) ? id : firstPresentation());
+// La dedicatoria solo se ofrece si hay un canal para recibirla (store.contact).
+export const dedicationOn = !!(store.contact?.whatsapp || store.contact?.email);
 const ids = (list) => availableProducts(list).map((p) => p.id);
 
 /* Convierte un pack (o una preselección) en el estado del configurador. */
@@ -35,7 +35,6 @@ function fromPrefill(p) {
     knives: k,
     ritual: all.filter((id) => !k.includes(id) && id !== wrap),
     wrap,
-    presentation: validPresentation(p.presentation),
     step: Math.min(p.step ?? 0, SUMMARY),
   };
 }
@@ -47,11 +46,10 @@ function load() {
       return {
         ...EMPTY, ...saved,
         knives: ids(saved.knives), ritual: ids(saved.ritual), wrap: ids([saved.wrap])[0] || '',
-        presentation: validPresentation(saved.presentation),
       };
     }
   } catch { /* almacenamiento no disponible */ }
-  return { ...EMPTY, presentation: firstPresentation() };
+  return EMPTY;
 }
 
 export default function Configurator({ prefill }) {
@@ -69,14 +67,13 @@ export default function Configurator({ prefill }) {
     const el = top.current;
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  const reset = () => { setDir(-1); setS({ ...EMPTY, presentation: firstPresentation() }); };
+  const reset = () => { setDir(-1); setS(EMPTY); };
 
   // Derivados
   const occ = occasions.find((o) => o.id === s.occasion);
-  const pres = presentations.find((p) => p.id === s.presentation);
   const products = availableProducts([...s.knives, ...s.ritual, s.wrap].filter(Boolean));
-  const total = Math.round((sumPrices(products) + (pres?.price || 0)) * 100) / 100;
-  const set = { s, occ, pres, products, total };
+  const total = sumPrices(products);
+  const set = { s, occ, products, total };
 
   const toggle = (key, id) =>
     update({ [key]: s[key].includes(id) ? s[key].filter((x) => x !== id) : [...s[key], id] });
@@ -211,7 +208,7 @@ function OccasionStep({ s, occ, update }) {
       </div>
 
       <AnimatePresence>
-        {occ?.gift && (
+        {occ?.gift && dedicationOn && (
           <motion.div key="dedicatoria"
             initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.5, ease }} className="overflow-hidden">
@@ -339,51 +336,55 @@ function RitualStep({ s, toggle }) {
   );
 }
 
-/* 4 · Presentación + furoshiki opcional */
+/* 4 · Presentación (cómo llega) + furoshiki opcional */
 function PresentationStep({ s, update }) {
   const wraps = availableProducts(wrapItems);
+  const hasKnife = s.knives.length > 0;
+  const hasOthers = s.ritual.length > 0;
   return (
     <div>
       <StepHeader index={3} />
-      <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
-        {presentations.map((p, i) => {
-          const soon = !p.available;
-          const on = !soon && s.presentation === p.id;
-          return (
-            <motion.button key={p.id} onClick={() => !soon && update({ presentation: p.id })} disabled={soon} aria-pressed={on}
-              initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.08 * i, duration: 0.5, ease } }}
-              className={`${cardBase} ${soon ? 'cursor-not-allowed border-dashed border-white/15 bg-sumi-800/60' : cardState(on)} flex flex-col`}>
-              <div className="relative aspect-[16/10] overflow-hidden bg-sumi">
-                {p.image
-                  ? <img src={p.image} alt={p.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  : <KiribakoArt className="h-full w-full" />}
-                {!soon && <span className="absolute right-3 top-3"><Tick on={on} radio /></span>}
+      <div className="mx-auto max-w-4xl space-y-4">
+        {(hasKnife || !hasOthers) && (
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease }}
+            className="overflow-hidden rounded-sm border border-gold/30 bg-sumi-800">
+            <div className="grid grid-cols-2 gap-px bg-gold/25">
+              {delivery.knife.images.map((src) => (
+                <img key={src} src={src} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover sm:aspect-[4/3]" />
+              ))}
+            </div>
+            <div className="flex items-start gap-4 p-5">
+              <span className="font-jp text-2xl text-gold">{delivery.knife.kanji}</span>
+              <div>
+                <p className="font-serif text-2xl leading-tight text-ivory">{delivery.knife.title}</p>
+                <p className="mt-1 text-xs text-ivory-dim">{delivery.knife.line}</p>
               </div>
-              <div className="flex flex-1 items-end justify-between gap-4 p-5">
-                <div>
-                  <p className="flex items-baseline gap-2 font-serif text-2xl leading-tight text-ivory">
-                    <span className="shrink-0 whitespace-nowrap font-jp text-base text-gold">{p.kanji}</span> <span>{p.name}</span>
-                  </p>
-                  <p className="mt-1 text-xs text-ivory-dim">{p.line}</p>
-                </div>
-                <span className={`shrink-0 text-right ${soon ? 'rounded-full border border-gold/40 px-2 py-0.5 text-[10px] uppercase tracking-widest text-gold' : 'font-serif text-xl text-ivory'}`}>
-                  {soon ? 'Próximamente' : p.price ? `+${formatPrice(p.price)}` : 'Incluida'}
-                </span>
-              </div>
-            </motion.button>
-          );
-        })}
+              <span className="ml-auto shrink-0 font-serif text-lg text-ivory-muted">Incluida</span>
+            </div>
+          </motion.div>
+        )}
+        {hasOthers && (
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease }}
+            className="flex items-start gap-4 rounded-sm border border-white/10 bg-sumi-800 p-5">
+            <span className="font-jp text-2xl text-gold">{delivery.others.kanji}</span>
+            <div>
+              <p className="font-serif text-xl leading-tight text-ivory">{delivery.others.title}</p>
+              <p className="mt-1 text-xs text-ivory-dim">{delivery.others.line}</p>
+            </div>
+          </motion.div>
+        )}
       </div>
 
       {wraps.length > 0 && (
         <div className="mx-auto mt-12 max-w-4xl">
-          <div className="mb-5 flex items-center gap-4">
+          <div className="mb-2 flex items-center gap-4">
             <span className="h-px flex-1 bg-white/10" />
             <p className="text-center text-xs uppercase tracking-luxe text-ivory-muted">
               <span className="mr-2 font-jp tracking-normal text-gold">風呂敷</span>Elige tu furoshiki <span className="text-ivory-dim">· opcional</span>
             </p>
             <span className="h-px flex-1 bg-white/10" />
           </div>
+          <p className="mb-5 text-center text-[11px] text-ivory-dim">El pañuelo de regalo es uno al azar: si quieres un diseño concreto, añádelo aquí</p>
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             {wraps.map((w) => {
               const on = s.wrap === w.id;
@@ -418,35 +419,29 @@ function PresentationStep({ s, update }) {
 /* ----------------------------------------------------------- Resumen -- */
 
 function Summary({ set, go, reset }) {
-  const { s, occ, pres, products, total } = set;
+  const { s, occ, products, total } = set;
   const [opened, setOpened] = useState([]);
-  const [copied, setCopied] = useState(false);
-  const buyable = [...products, ...(pres?.url ? [{ ...pres, kanji: pres.kanji }] : [])];
-  const next = buyable.find((p) => !opened.includes(p.id));
+  const next = products.find((p) => !opened.includes(p.id));
   const markOpened = (id) => setOpened((o) => (o.includes(id) ? o : [...o, id]));
-  const hasDedication = occ?.gift;
+  const hasKnife = s.knives.length > 0;
+  const hasDedication = occ?.gift && dedicationOn;
+  const wrote = !!(s.to || s.message || s.from);
 
-  const summaryText = () => [
-    `Mi set NihonyaStore${occ ? ` · ${occ.label}` : ''}`,
-    ...products.map((p) => `• ${p.name} — ${formatPrice(p.price)}\n  ${p.url}`),
-    pres && `• Presentación: ${pres.name}${pres.price ? ` — ${formatPrice(pres.price)}` : ' (incluida)'}`,
-    gift.enabled && `• ${gift.short} (incluido)`,
-    `Total: ${formatPrice(total)}`,
-    hasDedication && (s.to || s.message || s.from)
-      && `\nDedicatoria\nPara: ${s.to}\n${s.message}\nDe: ${s.from}`,
-  ].filter(Boolean).join('\n');
-
-  const copyText = async () => {
-    const text = summaryText();
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = Object.assign(document.createElement('textarea'), { value: text });
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-    }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2400);
-  };
+  const message = () => [
+    'Hola, os envío la dedicatoria para mi pedido en NihonyaStore.',
+    '',
+    `Para: ${s.to}`,
+    s.message,
+    `De: ${s.from}`,
+    '',
+    'Mi set:',
+    ...products.map((p) => `• ${p.name}`),
+    '',
+    'Nombre del pedido: ',
+  ].join('\n');
+  const waLink = store.contact?.whatsapp && `https://wa.me/${store.contact.whatsapp}?text=${encodeURIComponent(message())}`;
+  const mailLink = store.contact?.email
+    && `mailto:${store.contact.email}?subject=${encodeURIComponent('Dedicatoria para mi pedido')}&body=${encodeURIComponent(message())}`;
 
   if (!products.length) {
     return (
@@ -471,7 +466,6 @@ function Summary({ set, go, reset }) {
             <p className="text-[10px] uppercase tracking-luxe text-gold">{copy.setSummaryTitle}{occ ? ` · ${occ.label}` : ''}</p>
             <p className="mt-1 font-serif text-3xl text-ivory">
               {products.length} {products.length === 1 ? 'pieza' : 'piezas'}
-              {pres && <span className="text-ivory-muted"> · {pres.name}</span>}
             </p>
           </div>
         </div>
@@ -479,7 +473,7 @@ function Summary({ set, go, reset }) {
           <div>
             <DedicationCard to={s.to} message={s.message} from={s.from} seal={occ.seal} sample={occ.sample} />
             <button onClick={() => go(0)} className="mx-auto mt-4 flex items-center gap-2 text-[10px] uppercase tracking-luxe text-ivory-dim transition hover:text-gold">
-              <Icon name="edit" className="h-3.5 w-3.5" /> {s.message ? 'Editar dedicatoria' : 'Escribir dedicatoria'}
+              <Icon name="edit" className="h-3.5 w-3.5" /> {wrote ? 'Editar dedicatoria' : 'Escribir dedicatoria'}
             </button>
           </div>
         )}
@@ -507,13 +501,11 @@ function Summary({ set, go, reset }) {
               </a>
             </motion.li>
           ))}
-          {pres && (
+          {hasKnife && (
             <li className="flex items-center gap-3 py-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-sm bg-sumi-700">
-                {pres.image ? <img src={pres.image} alt="" className="h-full w-full object-cover" /> : <KiribakoArt className="h-full w-full" />}
-              </span>
-              <p className="min-w-0 flex-1 truncate font-serif text-base text-ivory sm:text-lg">{pres.name}</p>
-              <span className="text-sm text-ivory-muted">{pres.price ? formatPrice(pres.price) : 'Incluida'}</span>
+              <img src={delivery.knife.images[1] || delivery.knife.images[0]} alt="" className="h-12 w-12 shrink-0 rounded-sm object-cover" />
+              <p className="min-w-0 flex-1 font-serif text-base leading-tight text-ivory sm:text-lg">Caja NIHON con furoshiki</p>
+              <span className="text-sm text-ivory-muted">Incluida</span>
             </li>
           )}
           {gift.enabled && (
@@ -540,7 +532,7 @@ function Summary({ set, go, reset }) {
             <a href={productLink(next.url)} target={cfg.linkTarget} rel="noopener" onClick={() => markOpened(next.id)}
               className="group flex w-full items-center justify-center gap-3 bg-gold px-5 py-4 text-xs font-medium uppercase tracking-luxe text-sumi transition hover:bg-gold-light">
               <Icon name="bag" className="h-4 w-4" />
-              {buyable.length === 1 ? 'Comprar en la tienda' : `Añadir pieza ${buyable.indexOf(next) + 1} de ${buyable.length}`}
+              {products.length === 1 ? 'Comprar en la tienda' : `Añadir pieza ${products.indexOf(next) + 1} de ${products.length}`}
               <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           ) : (
@@ -549,16 +541,28 @@ function Summary({ set, go, reset }) {
               <Icon name="check" className="h-4 w-4" /> Todo listo · ir a la tienda
             </a>
           )}
-          {buyable.length > 1 && (
+          {products.length > 1 && (
             <p className="text-center text-[11px] text-ivory-dim">Cada pieza se abre en una pestaña nueva para añadirla a tu cesta</p>
           )}
-          <button onClick={copyText}
-            className="flex w-full items-center justify-center gap-3 border border-white/15 px-5 py-3.5 text-xs uppercase tracking-luxe text-ivory-muted transition hover:border-gold hover:text-gold">
-            <Icon name={copied ? 'check' : 'copy'} className="h-4 w-4" />
-            {copied ? 'Copiado' : hasDedication ? 'Copiar resumen y dedicatoria' : 'Copiar resumen'}
-          </button>
-          {hasDedication && (
-            <p className="text-center text-[11px] text-ivory-dim">Pega la dedicatoria en las notas de tu pedido</p>
+
+          {hasDedication && wrote && (
+            <div className="border-t border-white/5 pt-4">
+              <p className="mb-3 text-center text-[11px] text-ivory-dim">{cfg.dedicationNote}</p>
+              <div className={`grid gap-2 ${waLink && mailLink ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                {waLink && (
+                  <a href={waLink} target="_blank" rel="noopener"
+                    className="flex items-center justify-center gap-2 border border-white/15 px-3 py-3.5 text-[11px] uppercase tracking-widest text-ivory-muted transition hover:border-gold hover:text-gold">
+                    <Icon name="chat" className="h-4 w-4" /> WhatsApp
+                  </a>
+                )}
+                {mailLink && (
+                  <a href={mailLink} target="_blank" rel="noopener"
+                    className="flex items-center justify-center gap-2 border border-white/15 px-3 py-3.5 text-[11px] uppercase tracking-widest text-ivory-muted transition hover:border-gold hover:text-gold">
+                    <Icon name="mail" className="h-4 w-4" /> Email
+                  </a>
+                )}
+              </div>
+            </div>
           )}
         </div>
 
