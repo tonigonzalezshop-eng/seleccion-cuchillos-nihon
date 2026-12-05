@@ -165,9 +165,11 @@ export const knives = [
     image: './images/yanagiba-jp-126.webp',
     tagline: 'El cuchillo del sashimi',
     lengthMm: 270,
-    steel: 'Aogami #2',
+    steel: 'Núcleo Aogami #2',
     hrc: '62±2',
     thicknessMm: 4.2,
+    angle: 15, // 15° ± 1 por lado (ficha del fabricante)
+    weightG: 192,
     finish: 'Alto pulido',
     handle: 'Almez y cuerno de búfalo',
     steelType: 'carbon',
