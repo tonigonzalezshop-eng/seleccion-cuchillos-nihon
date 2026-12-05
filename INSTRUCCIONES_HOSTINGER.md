@@ -84,7 +84,7 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
         src="https://asesor.nihonyastore.com/?embed=1"
         title="Asesor de Cuchillos Nihon"
         allow="clipboard-write"
-        style="width:100%;height:6600px;border:0;display:block;background:#0F0F11"
+        style="width:100%;height:6800px;border:0;display:block;background:#0F0F11"
         loading="lazy"></iframe>
 <script>
   window.addEventListener('message', function (e) {
@@ -95,7 +95,7 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
 </script>
 ```
 
-4. Estira el bloque de código para que ocupe todo el ancho y **arrastra su altura** hasta que el asesor se vea entero: ≈ **6 600 px en ordenador** y ≈ **11 800 px en la vista móvil** del editor.
+4. Estira el bloque de código para que ocupe todo el ancho y **arrastra su altura** hasta que el asesor se vea entero: ≈ **6 800 px en ordenador** y ≈ **12 100 px en la vista móvil** del editor.
 5. Añade la página al menú y, si quieres, un botón «¿Qué cuchillo elijo?» en las fichas de producto que lleve a ella.
 6. **Publicar**.
 
@@ -104,8 +104,8 @@ Como el bloque del editor tiene una altura fija, conviene dar al configurador su
 
 1. **Añadir página** → en blanco, por ejemplo «Crea tu set» o «Regalos».
 2. **Insertar código** con el mismo código de arriba, cambiando solo la dirección por
-   `https://asesor.nihonyastore.com/?embed=1&modo=set` y la altura por `2400px`.
-3. Altura del bloque: ≈ **2 000 px en ordenador** y ≈ **2 400 px en móvil**.
+   `https://asesor.nihonyastore.com/?embed=1&modo=set` y la altura por `3000px`.
+3. Altura del bloque: ≈ **2 400 px en ordenador** y ≈ **3 000 px en móvil**.
 4. Añádela al menú (por ejemplo «Regalos»).
 
 `?modo=set` abre directamente la pestaña «Crea tu set». Las pestañas siguen funcionando en las dos páginas.
