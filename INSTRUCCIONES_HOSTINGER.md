@@ -32,7 +32,7 @@ src/data/knivesCatalog.js
 | `configurator` | Textos de los pasos, longitud máxima de la dedicatoria, `dedicationNote` y `linkTarget` de los botones de compra del resumen (`'_blank'` = pestaña nueva, para no perder el set). |
 | `store.contact` | **Dedicatoria.** El carrito no tiene campo de notas, así que el cliente la envía por WhatsApp o email desde el resumen. Pon `whatsapp` (con prefijo y sin «+» ni espacios, p. ej. `'34600111222'`) y/o `email`. Si los dos están vacíos, la dedicatoria no aparece. |
 | `packBonus` | Detalle que llevan todos los packs («Incluye monedas japonesas auténticas»). `enabled: false` lo oculta. |
-| `packDiscount` | **Descuento de pack.** Cualquier set con `minItems` piezas o más (2) es un pack: se muestra −`percent` % (5) y el código `code` (`PACKNIHON`) para introducirlo al pagar. ⚠️ Crea ese código en los descuentos de tu tienda con el mismo nombre y porcentaje antes de publicar; si no, pon `enabled: false`. Los pedidos que usen el código son packs: llevan las monedas. |
+| `packDiscount` | **Packs.** Un set con `minItems` piezas o más (2) es un pack y lleva las monedas (`packBonus`). No hay código de descuento en la tienda: el resumen muestra el botón «Pide tu código de pack por WhatsApp», que abre `store.contact.whatsapp` con el set ya escrito (piezas, precios y total), para pedir el −`percent` % (3). Todos los precios se muestran sin descontar. `enabled: false` oculta el aviso del descuento, ese botón y la línea de los packs (las monedas siguen). |
 | `packs` | Ideas de packs (bajo Complementos): `items` (ids de productos) y `occasion`. «Comprar pack» abre el resumen con esas piezas y «Personalizar» abre el configurador para cambiarlas. El precio es la suma con el descuento de pack. |
 
 El set que arma cada cliente se guarda en su navegador (`localStorage`), así que lo encuentra igual si vuelve a la página.
@@ -83,7 +83,6 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
 <iframe id="nihon-asesor"
         src="https://asesor.nihonyastore.com/?embed=1"
         title="Asesor de Cuchillos Nihon"
-        allow="clipboard-write"
         style="width:100%;height:6800px;border:0;display:block;background:#0F0F11"
         loading="lazy"></iframe>
 <script>
@@ -116,7 +115,7 @@ Pon en el menú un enlace a `https://asesor.nihonyastore.com/` (sin `?embed=1`: 
 - `?embed=1` oculta la cabecera y la portada (hero) para que encaje dentro de tu página. Quítalo si quieres mostrarlo completo.
 - El script ajusta la altura del iframe automáticamente. Dentro del Creador de sitios web el bloque de código tiene su propia altura: ajústala a mano (paso 4).
 - Los botones «Ver en la tienda» abren la ficha en la ventana principal (`linkTarget: '_top'`).
-- En el resumen de «Crea tu set», cada pieza se abre en una pestaña nueva para añadirla a la cesta sin perder el set. El botón «Copiar» del código de pack usa `allow="clipboard-write"`.
+- En el resumen de «Crea tu set», cada pieza se abre en una pestaña nueva para añadirla a la cesta sin perder el set.
 
 ## 6. Estructura del proyecto
 

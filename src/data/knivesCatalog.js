@@ -502,15 +502,17 @@ export const configurator = {
 
 /* =========================================================================
  *  PACKS
- *  Cualquier set de «Crea tu set» con minItems piezas o más es un pack:
- *  se muestra el descuento con su código y el regalo de monedas.
- *  ⚠️ El código debe existir en la tienda (descuentos) con el mismo nombre
- *     y porcentaje; si no, pon enabled: false.
+ *  Cualquier set de «Crea tu set» con minItems piezas o más es un pack
+ *  (lleva las monedas de packBonus).
+ *  Descuento: no hay código en la tienda; el cliente lo pide por WhatsApp
+ *  (store.contact.whatsapp) desde el resumen. Los precios se muestran
+ *  siempre sin descontar.
+ *  enabled: false → oculta el aviso del descuento, el botón de WhatsApp
+ *  y la línea del descuento en las tarjetas de packs.
  * =========================================================================*/
 export const packDiscount = {
   enabled: true,
-  percent: 5,
-  code: 'PACKNIHON',
+  percent: 3,
   minItems: 2,
 };
 
@@ -518,7 +520,8 @@ export const packDiscount = {
 export const packBonus = {
   enabled: true,
   kanji: '銭',
-  text: 'Monedas japonesas auténticas',
+  text: 'Monedas japonesas auténticas', // línea del resumen y de las tarjetas
+  short: 'monedas japonesas', // aviso: «… + monedas japonesas de regalo»
 };
 
 /* Ideas de packs (sección bajo «Complementos»). Son sugerencias: el cliente

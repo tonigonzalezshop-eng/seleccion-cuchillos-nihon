@@ -19,7 +19,7 @@
 ## Mensaje para pegar en Claude en Chrome
 
 ```text
-Hola. Necesito que instales en mi tienda online un asesor de cuchillos (una web estática ya hecha) y que crees un código de descuento. Estoy conectado a Hostinger en este navegador. Trabaja paso a paso y explícame qué haces.
+Hola. Necesito que instales en mi tienda online un asesor de cuchillos (una web estática ya hecha). Estoy conectado a Hostinger en este navegador. Trabaja paso a paso y explícame qué haces.
 
 REGLAS (obligatorias)
 - Pídeme confirmación antes de: cualquier pago o contratación, borrar cualquier archivo, publicar la web, o cambiar algo que ya exista en la tienda.
@@ -56,7 +56,6 @@ PASO 4 · Página «Asesor de cuchillos» en la tienda
 <iframe id="nihon-asesor"
         src="https://asesor.nihonyastore.com/?embed=1"
         title="Asesor de Cuchillos Nihon"
-        allow="clipboard-write"
         style="width:100%;height:6800px;border:0;display:block;background:#0F0F11"
         loading="lazy"></iframe>
 <script>
@@ -79,22 +78,11 @@ Igual que el paso 4, en otra página en blanco llamada «Regalos», con estas di
 PASO 6 · Menú
 Añade las dos páginas al menú principal («Asesor de cuchillos» y «Regalos»). Enséñame cómo queda antes de guardar.
 
-PASO 7 · Código de descuento PACKNIHON
-En el editor de la tienda, busca la sección de descuentos (Tienda → Descuentos, o Store → Discounts) y crea un código:
-- Código: PACKNIHON (exactamente así, en mayúsculas; es el que aparece en la web).
-- Tipo: porcentaje · Valor: 5 %.
-- Aplicable a todos los productos.
-- Sin fecha de caducidad y sin límite de usos.
-- Si existe la opción «mínimo de productos en el carrito», pon 2. Si solo existe «importe mínimo», no pongas nada y dímelo.
-- Si el tipo de descuento no deja combinarlo con otros descuentos o pide algo distinto, pregúntame.
-Enséñame la configuración antes de guardarla.
-
-PASO 8 · Publicar y comprobar
+PASO 7 · Publicar y comprobar
 1. Pídeme confirmación y publica la web.
 2. En la tienda publicada, abre la página «Asesor de cuchillos»: haz el test y pulsa «Ver en la tienda». Debe abrir la ficha del cuchillo.
-3. Abre «Regalos»: elige 2 productos, llega al resumen y comprueba que aparece el código PACKNIHON con −5 %.
-4. Añade un producto al carrito, prueba el código PACKNIHON en el pago (sin pagar) y comprueba que descuenta el 5 %. Luego vacía el carrito.
-5. Si los botones «Ver en la tienda» no abren nada, dímelo: hay que cambiar un ajuste en el archivo de datos (linkTarget a '_blank') y recompilar, eso lo hago con mi otro asistente.
+3. Abre «Regalos»: elige 2 productos, llega al resumen y comprueba que aparece el botón «Pide tu código de pack por WhatsApp» (no hace falta enviarlo).
+4. Si los botones «Ver en la tienda» no abren nada, dímelo: hay que cambiar un ajuste en el archivo de datos (linkTarget a '_blank') y recompilar, eso lo hago con mi otro asistente.
 
 Al terminar, dame un resumen de lo que has hecho, las direcciones de las dos páginas y cualquier cosa que haya quedado pendiente.
 ```
@@ -108,4 +96,3 @@ Al terminar, dame un resumen de lo que has hecho, las direcciones de las dos pá
 | No tienes plan de Hosting web | Claude se detendrá. Dime qué prefieres (contratar el plan o la opción gratuita) y te preparo los pasos. |
 | La página sale en blanco | El zip se extrajo dentro de una carpeta: `index.html` tiene que estar directamente en `public_html`. |
 | Los botones «Ver en la tienda» no abren la ficha | Dímelo y cambio el ajuste para que abran en pestaña nueva. Te paso un zip nuevo. |
-| No encuentra dónde crear el código | Pídele que te diga qué ve en el menú de la tienda y pásamelo. |
