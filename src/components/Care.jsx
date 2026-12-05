@@ -161,14 +161,15 @@ function Accessories() {
                   <img src={a.image} alt={a.name} loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 )}
-                {g && (
+                {(g || a.kanji) && (
                   <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-sumi/80 px-2.5 py-1 text-[10px] uppercase tracking-widest text-gold backdrop-blur">
-                    <span className="font-jp">{g.kanji}</span> {a.category}
+                    <span className="font-jp">{a.kanji || g.kanji}</span> {a.category}
                   </span>
                 )}
               </div>
               <div className="flex flex-1 flex-col p-4">
                 <p className="font-serif text-xl leading-tight text-ivory">{a.name}</p>
+                {a.note && <p className="mt-1 text-xs italic text-gold-light">{a.note}</p>}
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {a.specs.map((sp) => (
                     <span key={sp} className="rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-ivory-muted">{sp}</span>

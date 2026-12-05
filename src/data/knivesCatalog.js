@@ -301,7 +301,9 @@ export const careGuide = [
 
 /* ---------------------------------------------------------- Complementos --
  *  Productos que aparecen bajo la «Guía de cuidado».
- *  care: id de la tarjeta de cuidado con la que se relacionan ('board' | 'stone' | 'wash' | 'dry')
+ *  care: id de la tarjeta de cuidado con la que se relacionan ('board' | 'stone' | 'wash' | 'dry'),
+ *        o '' si no pertenece a ninguna (entonces usa kanji + category propios)
+ *  note: (opcional) frase corta destacada bajo el nombre
  *  specs: 2–4 datos cortos que se muestran como etiquetas
  * -------------------------------------------------------------------------*/
 export const accessories = [
@@ -344,6 +346,17 @@ export const accessories = [
     url: 'https://nihonyastore.com/piedra-de-afilar-hezhen-grano-3000-10000',
     image: './images/piedra-hezhen-3000-10000.webp',
     specs: ['#3000 afilado fino', '#10000 pulido espejo', 'Solo con agua', 'Con estuche'],
+  },
+  {
+    id: 'delantal-heritage',
+    care: '', // no pertenece a un gesto de cuidado
+    kanji: '前掛',
+    category: 'Equipo de cocina',
+    name: 'Delantal Heritage NIHON',
+    price: 34.99,
+    url: 'https://nihonyastore.com/delantal-heritage-nihon',
+    image: './images/delantal-heritage.webp',
+    specs: ['Lona y cuero de plena flor', '3 bolsillos', 'Tirantes cruzados'],
   },
 ];
 
