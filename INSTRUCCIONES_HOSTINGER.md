@@ -27,7 +27,7 @@ src/data/knivesCatalog.js
 | `accessories` | Complementos. `line` es la frase de 1 línea del configurador. Con `placeholder: true` el producto se oculta en todas partes. |
 | `occasions` | Paso 1 (Para mí / Regalo especial / Regalo para chef): texto de ejemplo y kanji del sello de la tarjeta. |
 | `ritualItems` | Paso 3: qué complementos se ofrecen y en qué orden. |
-| `delivery` | Paso 4 «Así lo recibirás»: cada cuchillo en su Caja NIHON envuelta en furoshiki y los complementos en su caja original (solo informativo). |
+| `delivery` | Paso 4 «Así lo recibirás»: las fotos de la Caja NIHON salen solo si el set lleva cuchillo. Cada complemento muestra su campo `packaging` (p. ej. «En caja de cartón rígida»); si está vacío, «En su embalaje original». |
 | `wrapItems` | Paso 4: furoshiki opcionales a elegir. |
 | `configurator` | Textos de los pasos, longitud máxima de la dedicatoria, `dedicationNote` y `linkTarget` de los botones de compra del resumen (`'_blank'` = pestaña nueva, para no perder el set). |
 | `store.contact` | **Dedicatoria.** El carrito no tiene campo de notas, así que el cliente la envía por WhatsApp o email desde el resumen. Pon `whatsapp` (con prefijo y sin «+» ni espacios, p. ej. `'34600111222'`) y/o `email`. Si los dos están vacíos, la dedicatoria no aparece. |

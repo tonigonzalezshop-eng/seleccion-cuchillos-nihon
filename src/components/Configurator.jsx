@@ -90,7 +90,7 @@ export default function Configurator({ prefill }) {
               {s.step === 0 && <OccasionStep s={s} occ={occ} update={update} />}
               {s.step === 1 && <KnifeStep s={s} toggle={toggle} />}
               {s.step === 2 && <RitualStep s={s} toggle={toggle} />}
-              {s.step === 3 && <PresentationStep s={s} update={update} />}
+              {s.step === 3 && <PresentationStep s={s} occ={occ} update={update} />}
               {s.step === SUMMARY && <Summary set={set} go={go} reset={reset} />}
             </motion.div>
           </AnimatePresence>
@@ -337,7 +337,7 @@ function RitualStep({ s, toggle }) {
 }
 
 /* 4 · Presentación (cómo llega) + furoshiki opcional */
-function PresentationStep({ s, update }) {
+function PresentationStep({ s, occ, update }) {
   const wraps = availableProducts(wrapItems);
   const hasKnife = s.knives.length > 0;
   const hasOthers = s.ritual.length > 0;
@@ -365,12 +365,19 @@ function PresentationStep({ s, update }) {
         )}
         {hasOthers && (
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.6, ease }}
-            className="flex items-start gap-4 rounded-sm border border-white/10 bg-sumi-800 p-5">
-            <span className="font-jp text-2xl text-gold">{delivery.others.kanji}</span>
-            <div>
-              <p className="font-serif text-xl leading-tight text-ivory">{delivery.others.title}</p>
-              <p className="mt-1 text-xs text-ivory-dim">{delivery.others.line}</p>
-            </div>
+            className="rounded-sm border border-white/10 bg-sumi-800 p-5">
+            <p className="text-[10px] uppercase tracking-luxe text-gold">{delivery.othersTitle}</p>
+            <ul className="mt-3 divide-y divide-white/5">
+              {availableProducts(s.ritual).map((a) => (
+                <li key={a.id} className="flex items-center gap-3 py-2.5">
+                  <ProductThumb product={a} className="h-11 w-11 shrink-0 rounded-sm" />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-serif text-base leading-tight text-ivory sm:text-lg">{a.name}</p>
+                    <p className="mt-0.5 text-xs text-ivory-dim">{a.packaging || delivery.othersDefault}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         )}
       </div>
@@ -384,7 +391,9 @@ function PresentationStep({ s, update }) {
             </p>
             <span className="h-px flex-1 bg-white/10" />
           </div>
-          <p className="mb-5 text-center text-[11px] text-ivory-dim">El pañuelo de regalo es uno al azar: si quieres un diseño concreto, añádelo aquí</p>
+          <p className="mb-5 text-center text-[11px] text-ivory-dim">
+            {occ?.gift || !hasKnife ? `${delivery.wrapHint} · ` : ''}El pañuelo de regalo es uno al azar: si quieres un diseño concreto, añádelo aquí
+          </p>
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             {wraps.map((w) => {
               const on = s.wrap === w.id;

@@ -312,11 +312,13 @@ export const careGuide = [
  *  note: (opcional) frase corta destacada bajo el nombre
  *  specs: 2–4 datos cortos que se muestran como etiquetas
  *  line: explicación de 1 línea (se usa en «Crea tu set»)
+ *  packaging: cómo llega (paso «Así lo recibirás»). Vacío = «En su embalaje original»
  *  placeholder: true → producto aún no disponible: no aparece en ningún sitio.
  * -------------------------------------------------------------------------*/
 export const accessories = [
   {
     id: 'tabla-acacia-35x25',
+    packaging: 'En caja de cartón a su medida',
     line: 'Madera que respeta el filo · la ranura recoge los jugos',
     care: 'board',
     category: 'Tabla de corte',
@@ -328,6 +330,7 @@ export const accessories = [
   },
   {
     id: 'tabla-acacia-mango-41x22',
+    packaging: 'En caja de cartón a su medida',
     line: 'Ligera y con asa · para cortar y servir en la mesa',
     care: 'board',
     category: 'Tabla de corte',
@@ -339,6 +342,7 @@ export const accessories = [
   },
   {
     id: 'piedra-xinzuo-1000-5000',
+    packaging: 'En caja de cartón rígida',
     line: 'Doble cara: recupera el filo (#1000) y lo afina (#5000)',
     care: 'stone',
     category: 'Piedra de afilar',
@@ -350,6 +354,7 @@ export const accessories = [
   },
   {
     id: 'piedra-hezhen-3000-10000',
+    packaging: 'En caja de cartón rígida',
     line: 'Para el acabado: filo fino y pulido espejo',
     care: 'stone',
     category: 'Piedra de afilar',
@@ -361,6 +366,7 @@ export const accessories = [
   },
   {
     id: 'delantal-heritage',
+    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
     line: 'Lona y cuero para el ritual en la cocina',
     care: '', // no pertenece a un gesto de cuidado
     kanji: '前掛',
@@ -373,6 +379,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-marfil-renacer',
+    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
     line: 'Furoshiki marfil para envolver el regalo',
     care: '',
     kanji: '風呂敷',
@@ -386,6 +393,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-negro-circulo',
+    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
     line: 'Furoshiki negro con ensō dorado',
     care: '',
     kanji: '風呂敷',
@@ -399,6 +407,7 @@ export const accessories = [
   },
   {
     id: 'panuelo-azul-calma',
+    packaging: '', // ⚠️ ¿cómo llega? vacío = «En su embalaje original»
     line: 'Furoshiki azul marino con olas doradas',
     care: '',
     kanji: '風呂敷',
@@ -466,11 +475,10 @@ export const delivery = {
     line: 'Negro mate con relieve e interior en satén, envuelta en un furoshiki',
     images: ['./images/packaging-caja-abierta.webp', './images/packaging-furoshiki-negro.webp'],
   },
-  others: {
-    kanji: '品',
-    title: 'Complementos en su caja original',
-    line: 'Piedras, tablas y delantal llegan en su propio embalaje',
-  },
+  othersTitle: 'Los complementos, en su propio embalaje',
+  othersDefault: 'En su embalaje original',
+  // Sugerencia de furoshiki cuando el set es un regalo o no lleva cuchillo
+  wrapHint: '¿Es un regalo? Envuélvelo en un furoshiki y presúmelo como en Japón',
 };
 
 /* Paso 4 (opcional) · Furoshiki a elegir: ids de «accessories». */
