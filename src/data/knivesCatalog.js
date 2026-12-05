@@ -28,6 +28,9 @@ export const store = {
  *              (define la silueta SVG que se dibuja)
  *  steelType:  'inox'    → acero inoxidable, fácil cuidado
  *              'carbon'  → acero de alto carbono, para entusiastas
+ *  image:      (opcional) foto en public/images/ → './images/archivo.webp'
+ *  thicknessMm:(opcional) si existe se muestra «Espesor» en lugar de «Ángulo»
+ *  careNote:   (opcional) texto bajo el precio; si falta se usa uno según steelType
  *  match:      qué respuestas del test favorecen a este cuchillo
  *              use  → ids de las opciones del paso 1
  *              feel → ids de las opciones del paso 2
@@ -35,21 +38,23 @@ export const store = {
 export const knives = [
   {
     id: 'gyuto-jp-210',
-    name: 'Gyuto JP-210',
+    name: 'Gyuto NIHON JP-210',
     kanji: '牛刀',
     type: 'gyuto',
-    placeholder: true,
-    price: 149,
-    url: 'https://nihonjastore.com/products/gyuto-jp-210',
-    image: '', // opcional: URL de la foto del producto (si se deja vacío se usa la silueta)
-    tagline: 'El chef todoterreno',
-    lengthMm: 210,
-    steel: 'VG-10 Damasco',
-    steelType: 'inox',
-    hrc: '60±1',
+    placeholder: false, // ✔ datos reales
+    price: 124,
+    url: 'https://nihonyastore.com/gyuto-nihon-jp-210-acero-sld-22-cm',
+    image: './images/gyuto-nihon-jp-210.webp',
+    tagline: 'Cuchillo de chef japonés',
+    lengthMm: 220,
+    thicknessMm: 2.1,
+    steel: 'SLD · Damasco',
+    steelType: 'inox', // SLD: cuidado sencillo → grupo «Mínimo mantenimiento»
+    careNote: 'Lavado a mano y secado inmediato',
+    hrc: '62±2',
     angle: 15,
-    highlights: ['Corte en mecedora', 'Carne y pescado', 'Todo uso diario'],
-    match: { use: ['proteinas', 'diario'], feel: ['equilibrio', 'precision'] },
+    highlights: ['Todo uso diario', 'Carne, pescado y verdura', 'Mango de ébano'],
+    match: { use: ['diario', 'proteinas'], feel: ['equilibrio', 'precision'] },
   },
   {
     id: 'gyuto-aogami-210',

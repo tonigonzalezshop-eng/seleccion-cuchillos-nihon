@@ -117,7 +117,9 @@ function Result({ answers, onRestart }) {
     { icon: 'ruler', label: 'Longitud', value: `${best.lengthMm} mm` },
     { icon: 'steel', label: 'Acero', value: best.steel },
     { icon: 'diamond', label: 'Dureza', value: `${best.hrc} HRC` },
-    { icon: 'angle', label: 'Ángulo', value: `${best.angle}°` },
+    best.thicknessMm
+      ? { icon: 'angle', label: 'Espesor', value: `${String(best.thicknessMm).replace('.', ',')} mm` }
+      : { icon: 'angle', label: 'Ángulo', value: `${best.angle}°` },
   ];
 
   return (
@@ -128,7 +130,7 @@ function Result({ answers, onRestart }) {
           {/* Visual */}
           <div className="relative">
             {best.image ? (
-              <motion.img src={best.image} alt={best.name} className="w-full object-contain"
+              <motion.img src={best.image} alt={best.name} className="aspect-[4/3] w-full rounded-sm object-cover"
                 initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} />
             ) : (
               <Blade type={best.type} animateKey={best.id} className="w-full" />
@@ -147,7 +149,11 @@ function Result({ answers, onRestart }) {
           {/* Datos */}
           <div>
             <p className="text-xs uppercase tracking-luxe text-gold">{copy.resultEyebrow}</p>
-            <h3 className="mt-3 font-serif text-4xl text-ivory sm:text-5xl">{best.name}</h3>
+            <h3 className="mt-3 font-serif text-4xl text-ivory sm:text-5xl">
+              {best.name.split(' ').map((w, i) => (
+                <span key={i} className="whitespace-nowrap">{i > 0 && ' '}{w}</span>
+              ))}
+            </h3>
             <p className="mt-2 font-serif text-lg italic text-ivory-muted">{best.tagline}</p>
 
             <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-sm bg-white/10">
@@ -171,7 +177,7 @@ function Result({ answers, onRestart }) {
               </a>
             </div>
             <p className="mt-3 text-[11px] text-ivory-dim">
-              {best.steelType === 'inox' ? 'Acero inoxidable · cuidado sencillo' : 'Alto carbono · desarrolla pátina'}
+              {best.careNote || (best.steelType === 'inox' ? 'Acero inoxidable · cuidado sencillo' : 'Alto carbono · desarrolla pátina')}
             </p>
           </div>
         </div>
