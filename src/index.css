@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  section[id] { scroll-margin-top: 4rem; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-sumi font-sans text-ivory antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(197,160,89,0.08), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0);
+    background-size: auto, 22px 22px;
+  }
+  ::selection { background: #C5A059; color: #0F0F11; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 1px solid #C5A059; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

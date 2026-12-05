@@ -1,0 +1,284 @@
+/* ============================================================================
+ *  knivesCatalog.js — ÚNICO archivo que necesitas editar.
+ *  ----------------------------------------------------------------------------
+ *  Aquí están TODOS los cuchillos, precios, enlaces y textos del Asesor.
+ *  ⚠️ Los productos marcados con  placeholder: true  son DATOS PROVISIONALES:
+ *     sustituye nombre, precio y url por los reales de nihonjastore.com
+ *     y cambia placeholder a false.
+ *
+ *  Tras editar:  npm run build  → vuelve a subir la carpeta dist/ a Hostinger.
+ * ==========================================================================*/
+
+/* ---------------------------------------------------------------- Tienda -- */
+export const store = {
+  name: 'Nihonja Store',
+  baseUrl: 'https://nihonjastore.com',
+  currency: 'EUR',
+  locale: 'es-ES',
+  // Se añade a cada enlace de producto para medir conversiones en Analytics.
+  utm: 'utm_source=asesor&utm_medium=web&utm_campaign=asesor_cuchillos',
+  // '_top'  → abre la ficha en la ventana principal (ideal si va en <iframe>)
+  // '_blank'→ abre en pestaña nueva
+  linkTarget: '_top',
+  collectionUrl: 'https://nihonjastore.com/collections/all',
+};
+
+/* -------------------------------------------------------------- Cuchillos --
+ *  type:       gyuto | santoku | nakiri | bunka | petty | pan
+ *              (define la silueta SVG que se dibuja)
+ *  steelType:  'inox'    → acero inoxidable, fácil cuidado
+ *              'carbon'  → acero de alto carbono, para entusiastas
+ *  match:      qué respuestas del test favorecen a este cuchillo
+ *              use  → ids de las opciones del paso 1
+ *              feel → ids de las opciones del paso 2
+ * -------------------------------------------------------------------------*/
+export const knives = [
+  {
+    id: 'gyuto-jp-210',
+    name: 'Gyuto JP-210',
+    kanji: '牛刀',
+    type: 'gyuto',
+    placeholder: true,
+    price: 149,
+    url: 'https://nihonjastore.com/products/gyuto-jp-210',
+    image: '', // opcional: URL de la foto del producto (si se deja vacío se usa la silueta)
+    tagline: 'El chef todoterreno',
+    lengthMm: 210,
+    steel: 'VG-10 Damasco',
+    steelType: 'inox',
+    hrc: '60±1',
+    angle: 15,
+    highlights: ['Corte en mecedora', 'Carne y pescado', 'Todo uso diario'],
+    match: { use: ['proteinas', 'diario'], feel: ['equilibrio', 'precision'] },
+  },
+  {
+    id: 'gyuto-aogami-210',
+    name: 'Gyuto Aogami 210',
+    kanji: '牛刀',
+    type: 'gyuto',
+    placeholder: true,
+    price: 219,
+    url: 'https://nihonjastore.com/products/gyuto-aogami-210',
+    image: '',
+    tagline: 'Filo de forja tradicional',
+    lengthMm: 210,
+    steel: 'Aogami #2',
+    steelType: 'carbon',
+    hrc: '62±1',
+    angle: 12,
+    highlights: ['Filo extremo', 'Pátina viva', 'Para entusiastas'],
+    match: { use: ['proteinas', 'diario'], feel: ['precision', 'equilibrio'] },
+  },
+  {
+    id: 'santoku-165',
+    name: 'Santoku 165',
+    kanji: '三徳',
+    type: 'santoku',
+    placeholder: true,
+    price: 119,
+    url: 'https://nihonjastore.com/products/santoku-165',
+    image: '',
+    tagline: 'Las tres virtudes',
+    lengthMm: 165,
+    steel: 'VG-10',
+    steelType: 'inox',
+    hrc: '60±1',
+    angle: 15,
+    highlights: ['Compacto y ágil', 'Verdura, carne y pescado', 'Fácil cuidado'],
+    match: { use: ['diario', 'verduras'], feel: ['equilibrio', 'precision'] },
+  },
+  {
+    id: 'santoku-shirogami-170',
+    name: 'Santoku Shirogami 170',
+    kanji: '三徳',
+    type: 'santoku',
+    placeholder: true,
+    price: 169,
+    url: 'https://nihonjastore.com/products/santoku-shirogami-170',
+    image: '',
+    tagline: 'Pureza del acero blanco',
+    lengthMm: 170,
+    steel: 'Shirogami #2',
+    steelType: 'carbon',
+    hrc: '61±1',
+    angle: 13,
+    highlights: ['Afilado sencillo', 'Acabado kurouchi', 'Uso diario'],
+    match: { use: ['diario', 'verduras'], feel: ['equilibrio'] },
+  },
+  {
+    id: 'nakiri-165',
+    name: 'Nakiri 165',
+    kanji: '菜切',
+    type: 'nakiri',
+    placeholder: true,
+    price: 129,
+    url: 'https://nihonjastore.com/products/nakiri-165',
+    image: '',
+    tagline: 'Maestro de la verdura',
+    lengthMm: 165,
+    steel: 'AUS-10 Damasco',
+    steelType: 'inox',
+    hrc: '59±1',
+    angle: 15,
+    highlights: ['Filo recto', 'Picado vertical', 'Cortes limpios'],
+    match: { use: ['verduras'], feel: ['contundencia', 'equilibrio'] },
+  },
+  {
+    id: 'bunka-180',
+    name: 'Bunka 180',
+    kanji: '文化',
+    type: 'bunka',
+    placeholder: true,
+    price: 159,
+    url: 'https://nihonjastore.com/products/bunka-180',
+    image: '',
+    tagline: 'Punta k-tip de precisión',
+    lengthMm: 180,
+    steel: 'Aogami Super',
+    steelType: 'carbon',
+    hrc: '63±1',
+    angle: 12,
+    highlights: ['Punta para detalle', 'Picado rápido', 'Carácter artesano'],
+    match: { use: ['verduras', 'diario'], feel: ['precision', 'contundencia'] },
+  },
+  {
+    id: 'petty-135',
+    name: 'Petty 135',
+    kanji: 'ペティ',
+    type: 'petty',
+    placeholder: true,
+    price: 89,
+    url: 'https://nihonjastore.com/products/petty-135',
+    image: '',
+    tagline: 'Precisión en la palma',
+    lengthMm: 135,
+    steel: 'VG-10',
+    steelType: 'inox',
+    hrc: '60±1',
+    angle: 15,
+    highlights: ['Fruta y guarnición', 'Trabajo fino', 'Ligero'],
+    match: { use: ['proteinas', 'reposteria'], feel: ['precision'] },
+  },
+  {
+    id: 'pan-240',
+    name: 'Cuchillo de Pan 240',
+    kanji: 'パン切',
+    type: 'pan',
+    placeholder: true,
+    price: 99,
+    url: 'https://nihonjastore.com/products/cuchillo-pan-240',
+    image: '',
+    tagline: 'Corteza crujiente, miga intacta',
+    lengthMm: 240,
+    steel: 'Molibdeno-Vanadio',
+    steelType: 'inox',
+    hrc: '58±1',
+    angle: 15,
+    highlights: ['Filo dentado', 'Pan y bizcocho', 'Sin aplastar'],
+    match: { use: ['reposteria'], feel: ['contundencia', 'equilibrio'] },
+  },
+];
+
+/* ------------------------------------------------------------------ Test -- */
+export const quiz = [
+  {
+    id: 'use',
+    step: '01',
+    kanji: '料理',
+    question: '¿Qué cocinas con más frecuencia?',
+    options: [
+      { id: 'proteinas', label: 'Carne y pescado', hint: 'Cortes precisos', icon: 'fish' },
+      { id: 'verduras', label: 'Verduras', hint: 'Picado rápido', icon: 'leaf' },
+      { id: 'diario', label: 'De todo', hint: 'Uso diario versátil', icon: 'bowl' },
+      { id: 'reposteria', label: 'Pan y repostería', hint: 'Cortezas y bizcochos', icon: 'bread' },
+    ],
+  },
+  {
+    id: 'feel',
+    step: '02',
+    kanji: '感触',
+    question: '¿Qué sensación buscas al cortar?',
+    options: [
+      { id: 'precision', label: 'Ligereza', hint: 'Precisión quirúrgica', icon: 'feather' },
+      { id: 'equilibrio', label: 'Equilibrio', hint: 'Tradicional y neutro', icon: 'balance' },
+      { id: 'contundencia', label: 'Contundencia', hint: 'Peso que trabaja por ti', icon: 'weight' },
+    ],
+  },
+  {
+    id: 'care',
+    step: '03',
+    kanji: '手入',
+    question: '¿Cuánto mantenimiento quieres?',
+    options: [
+      { id: 'inox', label: 'Mínimo', hint: 'Inoxidable · fácil cuidado', icon: 'shield' },
+      { id: 'carbon', label: 'Ritual', hint: 'Alto carbono · para entusiastas', icon: 'flame' },
+    ],
+  },
+];
+
+// Pesos del algoritmo de recomendación (súbelos/bájalos para ajustar).
+export const scoring = { use: 4, feel: 2, care: 3 };
+
+/* --------------------------------------------------- Comparador anatomía -- */
+export const anatomy = {
+  gyuto: {
+    label: 'Gyuto', kanji: '牛刀', tip: 'Punta aguda', curve: 'Vientre curvo',
+    angle: 15, motion: 'rock', motionLabel: 'Mecedora', length: '180–270 mm',
+    bestFor: ['Carne', 'Pescado', 'Todo uso'],
+  },
+  santoku: {
+    label: 'Santoku', kanji: '三徳', tip: 'Pie de oveja', curve: 'Curva suave',
+    angle: 15, motion: 'push', motionLabel: 'Empuje hacia delante', length: '160–180 mm',
+    bestFor: ['Verdura', 'Carne', 'Pescado'],
+  },
+  nakiri: {
+    label: 'Nakiri', kanji: '菜切', tip: 'Punta cuadrada', curve: 'Filo recto',
+    angle: 15, motion: 'chop', motionLabel: 'Empuje vertical', length: '160–180 mm',
+    bestFor: ['Verdura', 'Hierbas', 'Juliana'],
+  },
+  bunka: {
+    label: 'Bunka', kanji: '文化', tip: 'K-tip invertida', curve: 'Filo casi plano',
+    angle: 12, motion: 'push', motionLabel: 'Empuje + punta', length: '165–190 mm',
+    bestFor: ['Verdura', 'Detalle', 'Todo uso'],
+  },
+};
+export const anatomyOrder = ['gyuto', 'santoku', 'nakiri', 'bunka'];
+
+/* ------------------------------------------------------ Guía de cuidado -- */
+export const careGuide = [
+  {
+    id: 'wash', kanji: '洗', title: 'Lavado a mano', icon: 'wash',
+    tips: ['Agua tibia y jabón suave', 'Nunca en lavavajillas', 'Del lomo hacia el filo'],
+  },
+  {
+    id: 'dry', kanji: '乾', title: 'Secado inmediato', icon: 'dry',
+    tips: ['Paño de algodón seco', 'Sin dejarlo en remojo', 'Carbono: gota de aceite de camelia'],
+  },
+  {
+    id: 'board', kanji: '板', title: 'Tabla de madera o goma', icon: 'board',
+    tips: ['Hinoki, nogal o goma', 'Evita vidrio, mármol y bambú duro', 'Nada de raspar con el filo'],
+  },
+  {
+    id: 'stone', kanji: '砥', title: 'Piedra de afilar', icon: 'stone',
+    tips: ['Grano #1000 para afilar', '#3000–6000 para pulir', 'Mantén el ángulo de 15°'],
+  },
+];
+
+/* ------------------------------------------------------- Textos de la UI -- */
+export const copy = {
+  brand: 'Nihonja',
+  heroEyebrow: 'Asesor de cuchillos',
+  heroTitle: 'Encuentra la hoja\nque corta como tú',
+  heroKanji: '包丁',
+  heroCta: 'Empezar el test',
+  nav: { quiz: 'Test', anatomy: 'Anatomía', care: 'Cuidado' },
+  quizTitle: 'Encuentra tu hoja ideal',
+  anatomyTitle: 'Anatomía de la hoja',
+  careTitle: 'Cuidado en 4 gestos',
+  careHint: 'Pasa el ratón o toca cada tarjeta',
+  resultEyebrow: 'Tu hoja ideal',
+  resultCta: 'Ver en la tienda',
+  resultRestart: 'Repetir test',
+  resultAlt: 'También te encaja',
+  footer: 'Forjado en Japón · Seleccionado por Nihonja Store',
+};
