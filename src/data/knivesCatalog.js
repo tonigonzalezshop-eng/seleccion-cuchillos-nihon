@@ -11,7 +11,7 @@
 
 /* ---------------------------------------------------------------- Tienda -- */
 export const store = {
-  name: 'Nihonja Store',
+  name: 'Nihonya Store',
   baseUrl: 'https://nihonyastore.com',
   currency: 'EUR',
   locale: 'es-ES',
@@ -275,7 +275,7 @@ export const careGuide = [
 
 /* ------------------------------------------------------- Textos de la UI -- */
 export const copy = {
-  brand: 'Nihonja',
+  brand: 'Nihonya',
   heroEyebrow: 'Asesor de cuchillos',
   heroTitle: 'Encuentra la hoja\nque corta como tú',
   heroKanji: '包丁',
@@ -289,5 +289,5 @@ export const copy = {
   resultCta: 'Ver en la tienda',
   resultRestart: 'Repetir test',
   resultAlt: 'También te encaja',
-  footer: 'Forjado en Japón · Seleccionado por Nihonja Store',
+  footer: 'Cuchillería de tradición japonesa · Seleccionada por Nihonya Store',
 };
