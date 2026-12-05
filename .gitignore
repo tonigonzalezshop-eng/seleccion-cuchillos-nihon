@@ -2,3 +2,6 @@ node_modules
 dist
 .DS_Store
 *.log
+
+# Cupones de descuento: privados, no se suben al repositorio
+CUPONES_*.md
