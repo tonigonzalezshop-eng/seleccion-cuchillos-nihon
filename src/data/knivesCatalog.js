@@ -295,7 +295,7 @@ export const careGuide = [
   },
   {
     id: 'stone', kanji: '砥', title: 'Piedra de afilar', icon: 'stone',
-    tips: ['Grano #1000 para afilar', '#3000–6000 para pulir', 'Mantén el ángulo de 15°'],
+    tips: ['#1000: recuperar el filo', '#3000–5000: afilado fino', '#10000: pulido espejo · mantén 15°'],
   },
 ];
 
@@ -324,6 +324,16 @@ export const accessories = [
     url: 'https://nihonyastore.com/tabla-de-corte-de-acacia-con-mango-nihon',
     image: './images/tabla-acacia-mango-41x22.webp',
     specs: ['Acacia natural', '41 × 22 cm', 'Grosor 1,9 cm', 'Asa para colgar'],
+  },
+  {
+    id: 'piedra-xinzuo-1000-5000',
+    care: 'stone',
+    category: 'Piedra de afilar',
+    name: 'Piedra XINZUO grano 1000 / 5000',
+    price: 39.99,
+    url: 'https://nihonyastore.com/set-de-piedra-de-afilar-xinzuo-grano-10005000',
+    image: './images/piedra-xinzuo-1000-5000.webp',
+    specs: ['#1000 afilado', '#5000 pulido fino', 'Base de madera', 'Guía de ángulo'],
   },
   {
     id: 'piedra-hezhen-3000-10000',
