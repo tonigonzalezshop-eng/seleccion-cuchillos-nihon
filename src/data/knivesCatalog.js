@@ -315,6 +315,16 @@ export const accessories = [
     image: './images/tabla-acacia-35x25.webp',
     specs: ['Acacia natural', '35 × 25 cm', 'Grosor 2,6 cm', 'Ranura para líquidos'],
   },
+  {
+    id: 'tabla-acacia-mango-41x22',
+    care: 'board',
+    category: 'Tabla de corte',
+    name: 'Tabla de acacia con mango 41 × 22 cm',
+    price: 39.9,
+    url: 'https://nihonyastore.com/tabla-de-corte-de-acacia-con-mango-nihon',
+    image: './images/tabla-acacia-mango-41x22.webp',
+    specs: ['Acacia natural', '41 × 22 cm', 'Grosor 1,9 cm', 'Asa para colgar'],
+  },
 ];
 
 /* ------------------------------------------------------- Textos de la UI -- */
