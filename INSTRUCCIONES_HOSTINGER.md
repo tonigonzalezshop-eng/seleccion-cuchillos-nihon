@@ -66,7 +66,7 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
 <iframe id="nihon-asesor"
         src="https://asesor.nihonyastore.com/?embed=1"
         title="Asesor de Cuchillos Nihon"
-        style="width:100%;height:2900px;border:0;display:block;background:#0F0F11"
+        style="width:100%;height:4800px;border:0;display:block;background:#0F0F11"
         loading="lazy"></iframe>
 <script>
   window.addEventListener('message', function (e) {
@@ -77,7 +77,7 @@ Cada vez que edites el catálogo: `npm run build` y vuelve a subir el contenido 
 </script>
 ```
 
-4. Estira el bloque de código para que ocupe todo el ancho y **arrastra su altura** hasta que el asesor se vea entero (≈ 2 900 px en ordenador). Revisa también la vista móvil del editor.
+4. Estira el bloque de código para que ocupe todo el ancho y **arrastra su altura** hasta que el asesor se vea entero: ≈ **4 800 px en ordenador** y ≈ **8 600 px en la vista móvil** del editor.
 5. Añade la página al menú y, si quieres, un botón «¿Qué cuchillo elijo?» en las fichas de producto que lleve a ella.
 6. **Publicar**.
 

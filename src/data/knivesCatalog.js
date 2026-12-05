@@ -396,6 +396,24 @@ export const accessories = [
   },
 ];
 
+/* ------------------------------------------------- Packaging y regalo --
+ *  gift.enabled: pon false para ocultar el aviso de regalo en toda la web.
+ * -------------------------------------------------------------------------*/
+export const gift = {
+  enabled: true,
+  value: 24.99, // precio del pañuelo: se muestra como «valorado en …»
+  short: 'Pañuelo NIHON de regalo',
+  long: 'Cada pedido incluye un pañuelo NIHON de regalo',
+  detail: 'Uno de nuestros 3 diseños, elegido al azar',
+};
+
+export const packaging = [
+  { image: './images/packaging-caja-cerrada.webp', title: 'Caja NIHON', caption: 'Negro mate con relieve' },
+  { image: './images/packaging-caja-abierta.webp', title: 'Interior en satén', caption: 'Tu cuchillo, protegido' },
+  { image: './images/packaging-furoshiki-negro.webp', title: 'Envuelto en furoshiki', caption: 'La tradición japonesa del regalo' },
+  { image: './images/packaging-furoshiki-regalo.webp', title: 'Pañuelo de regalo', caption: 'Para usar una y otra vez' },
+];
+
 /* ------------------------------------------------------- Textos de la UI -- */
 export const copy = {
   brand: 'NihonyaStore',
@@ -404,6 +422,7 @@ export const copy = {
   heroKanji: '包丁',
   heroCta: 'Empezar el test',
   nav: { quiz: 'Test', anatomy: 'Anatomía', care: 'Cuidado' },
+  packagingTitle: 'Así llega tu pedido',
   quizTitle: 'Encuentra tu hoja ideal',
   anatomyTitle: 'Anatomía de la hoja',
   careTitle: 'Cuidado en 4 gestos',

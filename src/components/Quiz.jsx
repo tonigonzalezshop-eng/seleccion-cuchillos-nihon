@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { quiz, copy, store } from '../data/knivesCatalog.js';
+import { quiz, copy, store, gift } from '../data/knivesCatalog.js';
+import { GiftIcon } from './Packaging.jsx';
 import { recommend, formatPrice, productLink } from '../utils.js';
 import Icon from './Icons.jsx';
 import Blade from './Blade.jsx';
@@ -177,6 +178,11 @@ function Result({ answers, onRestart }) {
                 <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </a>
             </div>
+            {gift.enabled && (
+              <a href="#packaging" className="mt-4 inline-flex items-center gap-2 text-xs text-gold-light transition hover:text-gold">
+                <GiftIcon className="h-4 w-4" /> {gift.short}{gift.value ? ` (valorado en ${formatPrice(gift.value)})` : ''}
+              </a>
+            )}
             <p className="mt-3 text-[11px] text-ivory-dim">
               {best.careNote || (best.steelType === 'inox' ? 'Acero inoxidable · cuidado sencillo' : 'Alto carbono · desarrolla pátina')}
             </p>

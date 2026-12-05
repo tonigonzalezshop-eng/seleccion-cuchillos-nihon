@@ -5,6 +5,7 @@ import Hero from './components/Hero.jsx';
 import Quiz from './components/Quiz.jsx';
 import Anatomy from './components/Anatomy.jsx';
 import Care from './components/Care.jsx';
+import Packaging from './components/Packaging.jsx';
 
 // Si se abre con ?embed=1 (dentro de un iframe) se oculta la cabecera y el hero.
 const embed = new URLSearchParams(window.location.search).has('embed');
@@ -18,6 +19,7 @@ export default function App() {
         <Quiz />
         <Anatomy />
         <Care />
+        <Packaging />
       </main>
       <footer className="border-t border-white/5 py-10 text-center">
         <a href={store.collectionUrl} target={store.linkTarget}
