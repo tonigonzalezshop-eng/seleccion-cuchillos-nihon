@@ -31,6 +31,7 @@ src/data/knivesCatalog.js
 | `wrapItems` | Paso 4: furoshiki opcionales a elegir. |
 | `configurator` | Textos de los pasos, longitud máxima de la dedicatoria, `dedicationNote` y `linkTarget` de los botones de compra del resumen (`'_blank'` = pestaña nueva, para no perder el set). |
 | `store.contact` | **Dedicatoria.** El carrito no tiene campo de notas, así que el cliente la envía por WhatsApp o email desde el resumen. Pon `whatsapp` (con prefijo y sin «+» ni espacios, p. ej. `'34600111222'`) y/o `email`. Si los dos están vacíos, la dedicatoria no aparece. |
+| `packBonus` | Detalle que llevan todos los packs («Incluye monedas japonesas auténticas»). `enabled: false` lo oculta. |
 | `packs` | Packs cerrados: `items` (ids de productos) y `occasion`, que se preselecciona al personalizar. `price: null` muestra la suma; un número menor se muestra con la suma tachada. `url`: si creas el pack como producto en la tienda, pega aquí su enlace y «Comprar pack» irá directo a él. Si se deja vacío, abre el resumen del configurador con esos productos. **Un precio rebajado solo tiene sentido si el pack tiene `url` propia**: sin ella, el cliente compra pieza a pieza a precio normal. |
 
 El set que arma cada cliente se guarda en su navegador (`localStorage`), así que lo encuentra igual si vuelve a la página.

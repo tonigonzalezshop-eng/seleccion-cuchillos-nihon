@@ -25,7 +25,7 @@ export const store = {
   // dedicatoria no se muestra.
   //   whatsapp: número con prefijo y sin espacios ni «+», p. ej. '34600111222'
   //   email:    dirección de atención al cliente
-  contact: { whatsapp: '', email: '' },
+  contact: { whatsapp: '34744404580', email: 'original@nihonyastore.com' },
 };
 
 /* -------------------------------------------------------------- Cuchillos --
@@ -509,6 +509,13 @@ export const configurator = {
  *         Si creas el pack como producto en la tienda, pega aquí su enlace.
  *  occasion: motivo que se preselecciona al pulsar «Personalizar».
  * =========================================================================*/
+// Detalle extra que llevan todos los packs (enabled: false para ocultarlo)
+export const packBonus = {
+  enabled: true,
+  kanji: '銭',
+  text: 'Incluye monedas japonesas auténticas',
+};
+
 export const packs = [
   {
     id: 'iniciacion',

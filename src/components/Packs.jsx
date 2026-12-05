@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { copy, gift, packs, store } from '../data/knivesCatalog.js';
+import { copy, gift, packBonus, packs, store } from '../data/knivesCatalog.js';
 import { availableProducts, formatPrice, isKnife, productLink, sumPrices } from '../utils.js';
 import { useMode } from '../mode.js';
 import Icon from './Icons.jsx';
@@ -69,7 +69,14 @@ function PackCard({ pack, i }) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex items-start gap-2 text-xs text-gold-light">
+        {packBonus.enabled && (
+          <p className="mt-4 flex items-center gap-2 text-xs text-gold-light">
+            <Icon name="coin" className="h-4 w-4 shrink-0" />
+            <span>{packBonus.text}</span>
+            <span className="font-jp text-gold/60">{packBonus.kanji}</span>
+          </p>
+        )}
+        <p className={`${packBonus.enabled ? 'mt-2' : 'mt-4'} flex items-start gap-2 text-xs text-gold-light`}>
           <GiftIcon className="h-4 w-4 shrink-0" />
           <span>{hasKnife ? 'Cuchillo en Caja NIHON con furoshiki' : 'Cada pieza en su caja original'}{gift.enabled ? ` · ${lcFirst(gift.short)} incluido` : ''}</span>
         </p>

@@ -539,7 +539,7 @@ function Summary({ set, go, reset }) {
         <div className="relative mt-6 space-y-3">
           {next ? (
             <a href={productLink(next.url)} target={cfg.linkTarget} rel="noopener" onClick={() => markOpened(next.id)}
-              className="group flex w-full items-center justify-center gap-3 bg-gold px-5 py-4 text-xs font-medium uppercase tracking-luxe text-sumi transition hover:bg-gold-light">
+              className="group flex w-full items-center justify-center gap-3 bg-gold px-4 py-4 text-xs font-medium uppercase tracking-[0.18em] text-sumi sm:tracking-luxe transition hover:bg-gold-light">
               <Icon name="bag" className="h-4 w-4" />
               {products.length === 1 ? 'Comprar en la tienda' : `Añadir pieza ${products.indexOf(next) + 1} de ${products.length}`}
               <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />

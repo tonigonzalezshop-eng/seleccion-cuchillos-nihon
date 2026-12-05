@@ -31,6 +31,7 @@ const paths = {
   edit: <><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></>,
   chat: <><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" /><path d="M9 10.5c.5 2 2 3.5 4.5 4.5l1.5-1.5 2 1" /></>,
   mail: <><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 7l9 6 9-6" /></>,
+  coin: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="6" strokeOpacity=".5" /><rect x="10" y="10" width="4" height="4" /></>,
   bag: <><path d="M5 8h14l-1 13H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></>,
 };
 
