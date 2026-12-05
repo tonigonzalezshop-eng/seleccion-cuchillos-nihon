@@ -382,6 +382,18 @@ export const accessories = [
     image: './images/panuelo-negro-circulo.webp',
     specs: ['70 × 70 cm', 'Ensō dorado y olas seigaiha', 'Furoshiki reutilizable'],
   },
+  {
+    id: 'panuelo-azul-calma',
+    care: '',
+    kanji: '風呂敷',
+    category: 'Envolver y regalar',
+    name: 'Pañuelo NIHON Azul Marino · Calma y Protección',
+    note: 'Envuelve tu cuchillo para regalarlo',
+    price: 24.99,
+    url: 'https://nihonyastore.com/panuelo-nihon-azul-marino-calma-y-proteccion',
+    image: './images/panuelo-azul-calma.webp',
+    specs: ['70 × 70 cm', 'Olas seigaiha doradas', 'Furoshiki reutilizable'],
+  },
 ];
 
 /* ------------------------------------------------------- Textos de la UI -- */
