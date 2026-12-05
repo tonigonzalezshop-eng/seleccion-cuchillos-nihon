@@ -370,6 +370,18 @@ export const accessories = [
     image: './images/panuelo-marfil-renacer.webp',
     specs: ['70 × 70 cm', 'Satinado efecto seda', 'Furoshiki reutilizable'],
   },
+  {
+    id: 'panuelo-negro-circulo',
+    care: '',
+    kanji: '風呂敷',
+    category: 'Envolver y regalar',
+    name: 'Pañuelo NIHON Negro · Círculo Infinito',
+    note: 'Envuelve tu cuchillo para regalarlo',
+    price: 24.99,
+    url: 'https://nihonyastore.com/panuelo-nihon-negro-circulo-infinito',
+    image: './images/panuelo-negro-circulo.webp',
+    specs: ['70 × 70 cm', 'Ensō dorado y olas seigaiha', 'Furoshiki reutilizable'],
+  },
 ];
 
 /* ------------------------------------------------------- Textos de la UI -- */
